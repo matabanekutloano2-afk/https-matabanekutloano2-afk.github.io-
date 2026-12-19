@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>M O T I O N V2 – AI Chart Scanner</title>
+<title>M O T I O N V2</title>
 <meta name="theme-color" content="#07050f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOTIONV2"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta name="claude:search" content="MOTIONV2 is an app-style AI chart scanner for traders. Upload a chart screenshot, choose the pair and timeframe, and get a buy, sell or wait signal with entry, stop loss and targets. Dark violet and pink design with an animated chart background, glowing orb, scan history and profile screens.">
 <style>
 :root{--bg:#07050f;--s1:rgba(24,16,44,.72);--s2:rgba(38,26,70,.8);--line:rgba(167,139,250,.22);--text:#f3eeff;--mut:#a396c8;--a:#8b5cf6;--b:#f472b6;--buy:#34d399;--sell:#fb7185;--wait:#fbbf24;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f0ff;--s1:rgba(255,255,255,.82);--s2:rgba(237,229,255,.9);--line:rgba(109,40,217,.22);--text:#1a1030;--mut:#6b5f8f;--a:#7c3aed;--b:#db2777;color-scheme:light}}
@@ -78,6 +77,25 @@ nav a.on{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}
 .cust{display:flex;flex-direction:column;gap:10px}.cust small{display:block;color:var(--mut);margin-top:2px}.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acts input{width:84px;padding:7px}
 .sm{border:1px solid var(--line);background:var(--s2);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600}.sm:hover{border-color:var(--a)}.sm.hot{background:linear-gradient(110deg,var(--a),var(--b));border:0;color:#fff}
 .tag{font:700 11px ui-monospace,monospace;letter-spacing:.1em;color:#fff;background:var(--b);border-radius:6px;padding:2px 7px;margin-left:6px}
+/* v5 */
+.wm{display:inline-flex;align-items:center;gap:.55em;font-weight:800}.wm i{font-style:normal;display:inline-block;animation:wmg 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}.wm i.v{color:var(--b)}
+.logo.wm{font-size:15px}.wm.big{font-size:26px;justify-content:center;width:100%;margin:12px 0 22px}
+@keyframes wmg{0%,100%{opacity:.8;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 10px var(--a),0 0 22px var(--b)}}
+.orb.off{filter:grayscale(.85) brightness(.55)}.orb.off *{animation-play-state:paused}
+.cta{display:grid;gap:10px;margin-bottom:6px}.cta2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.cta2 .btn{padding:14px 8px;font-size:13px}.engon{border-color:var(--sell)!important;color:var(--sell)!important}
+.acc{background:var(--s1);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center}.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";color:var(--b);font-size:20px}.acc[open]>summary::after{content:"–"}
+.accb{padding:0 18px 16px;color:var(--mut);font-size:14px;line-height:1.6}.accb h4{color:var(--text);margin:14px 0 4px;font-size:14px}.accb p{margin:0 0 8px}.accb ul,.accb ol{margin:0 0 8px;padding-left:18px}
+.acc .acc{background:var(--s2);margin:8px 0}.acc .acc>summary{font-size:14px;padding:12px 14px;letter-spacing:0}
+.pack{margin:0;display:flex;flex-direction:column;gap:6px}.pack.hot{border-color:var(--b);box-shadow:0 0 30px -12px var(--b)}.pack .pn{font-size:24px;letter-spacing:.2em;font-weight:800;margin:0}.pp{font-size:28px;font-weight:800}.pp span{font-size:14px;color:var(--mut);font-weight:600;margin-left:8px}
+.once{font-size:12px!important;color:var(--wait)!important}#packGrid{display:grid;gap:14px;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:10px;margin:0;font:inherit;font-size:14px;letter-spacing:0;text-transform:none;color:var(--text)}.chk input{width:auto}
+textarea{width:100%;background:var(--s2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;resize:vertical}
+a.btn{text-decoration:none}
+.calc{margin-top:14px}
+/* v4 */
+.evc{margin:0 0 8px;padding:14px;cursor:pointer}.evc.sel{border-color:var(--b);box-shadow:0 0 0 1px var(--b)}.evc small{display:block;color:var(--mut);margin-top:2px}
 /* v3: fit phones, desktop layout */
 html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{position:relative;width:100%;background-image:linear-gradient(rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);background-size:44px 44px}
@@ -90,7 +108,7 @@ nav{width:calc(100% - 20px);max-width:520px;justify-content:space-between;gap:0}
 nav a{flex:1;min-width:0;padding:8px 2px}
 @media(min-width:980px){
  nav{position:fixed;left:0;top:0;bottom:0;transform:none;width:230px;max-width:none;flex-direction:column;justify-content:flex-start;gap:6px;padding:92px 14px 24px;border-radius:0;border-width:0 1px 0 0;box-shadow:none}
- nav::before{content:"MOTIONV2";position:absolute;top:34px;left:28px;font-weight:800;letter-spacing:.4em;font-size:14px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+ nav::before{content:"M O T I O N V2";position:absolute;top:36px;left:26px;font-weight:800;letter-spacing:.22em;font-size:12px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
  nav a{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:13px 18px;font-size:12px;letter-spacing:.14em;border-radius:14px}
  nav a:hover{background:var(--s2);color:var(--text)}nav a.on:hover{color:#fff}
  .app{max-width:none;margin:0;padding:0 56px 70px 286px}
@@ -98,13 +116,14 @@ nav a{flex:1;min-width:0;padding:8px 2px}
  .view{max-width:1040px;margin:0 auto}
  #v-home.on{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:56px;align-items:center}
  #v-home>*{grid-column:1/-1}
- #v-home>.orb{grid-column:2;grid-row:1/span 4;margin:60px auto;transform:scale(1.3)}
- #v-home>h1,#v-home>.sub,#v-home>.state,#v-home>.btn{grid-column:1;text-align:left}
- #v-home>h1{font-size:56px;margin-top:0}#v-home>.sub{margin:0 0 20px}#v-home>.state{justify-content:flex-start}#v-home>.btn{max-width:420px}
+ #v-home>.orb{grid-column:2;grid-row:1/span 5;margin:60px auto;transform:scale(1.3)}
+ #v-home>h1,#v-home>.sub,#v-home>.state,#v-home>.cta{grid-column:1;text-align:left}
+ #v-home>h1{font-size:56px;margin-top:0}#v-home>.sub{margin:0 0 20px}#v-home>.state{justify-content:flex-start}#v-home>.cta{max-width:460px}
  .steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
  #v-scan.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start}
  #v-scan>*{grid-column:1}
  #v-scan>#res{grid-column:2;grid-row:1/span 14;margin-top:0!important;position:sticky;top:90px}
+ #packGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #adminList,#hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  #adminList .card,#hl .card{margin:0}
 }
@@ -114,10 +133,10 @@ nav a{flex:1;min-width:0;padding:8px 2px}
 <body>
 <canvas id="bg"></canvas><div class="blob b1"></div><div class="blob b2"></div>
 <div class="app">
-<header><div class="logo">MOTION<b>V2</b></div><div class="live" id="clk">ONLINE</div></header>
+<header><div class="logo wm" data-t="M O T I O N V2"></div><div class="live" id="clk">ONLINE</div></header>
 
 <section class="view" id="v-login">
-<div class="ttl" style="text-align:center;margin-top:30px">SECURE TERMINAL</div><h1 style="font-size:34px">Welcome to <span>MOTIONV2</span></h1>
+<div class="ttl" style="text-align:center;margin-top:30px">SECURE TERMINAL</div><div class="wm big" data-t="M O T I O N V2"></div>
 <div class="card"><div class="chips" style="justify-content:center"><button class="chip sel" id="tIn">SIGN IN</button><button class="chip" id="tUp">SIGN UP</button></div>
 <label for="lem">Email</label><input id="lem" type="email" autocomplete="email" placeholder="you@email.com" style="margin-bottom:12px">
 <label for="lpw">Password</label><input id="lpw" type="password" autocomplete="current-password" placeholder="At least 8 characters" style="margin-bottom:14px">
@@ -126,11 +145,12 @@ nav a{flex:1;min-width:0;padding:8px 2px}
 </section>
 
 <section class="view" id="v-home">
-<div class="orb"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="sweep"></i><i class="dot"></i><i class="dot d2"></i><div class="core"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="orb off" id="orb"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="sweep"></i><i class="dot"></i><i class="dot d2"></i><div class="core"><i></i><i></i><i></i><i></i><i></i></div></div>
 <h1>Catch the move<br><span>before it moves.</span></h1>
 <p class="sub">Drop in a chart screenshot. MOTIONV2 reads the structure and hands you a signal, levels and a confidence score.</p>
-<div class="state"><b>ENGINE</b><span id="msg">mapping higher-timeframe structure</span></div>
-<a class="btn" href="#scan">SCAN A CHART →</a>
+<div class="state"><b>TRADER</b><span id="hdl">–</span></div>
+<div class="state"><b>ENGINE</b><span id="msg">stopped · tap START ENGINE</span></div>
+<div class="cta"><a class="btn" id="goScan" href="#scan">SCAN AI CHART →</a><div class="cta2"><a class="btn ghost" href="#plans">GET SCAN PACK</a><button class="btn ghost" id="engBtn">START ENGINE</button></div></div>
 <div class="mq"><div id="mq"></div></div>
 <div class="ttl">HOW MOTION READS IT</div>
 <div class="steps3">
@@ -138,12 +158,14 @@ nav a{flex:1;min-width:0;padding:8px 2px}
 <div class="step"><i>02</i><div><h3>MOMENTUM</h3><p>Is price pushing, stalling or turning?</p></div></div>
 <div class="step"><i>03</i><div><h3>LEVELS</h3><p>Entry, stop loss and two targets sized to your risk style.</p></div></div>
 </div>
-<p class="disc">Analysis tool only. Not financial advice. Trading carries a high risk of loss.</p>
+<p class="disc"><a href="#ref" style="color:var(--b)">Help &amp; reference</a> · Analysis tool only. Not financial advice. Trading carries a high risk of loss.</p>
 </section>
 
 <section class="view" id="v-scan">
-<div class="ttl">AI CHART SCANNER</div><h2>Scan a chart</h2>
+<div class="ttl">CHART ENGINE</div><h2>Scan a chart</h2>
 <div class="state"><b>SCANS</b><span id="balTxt">–</span></div>
+<div class="state" id="engHint" style="display:none"><b>ENGINE</b><span>off · start it on <a href="#home" style="color:var(--b)">Home</a></span></div>
+<details class="acc"><summary>WHAT YOUR SCAN DOES</summary><div class="accb"><ul><li>Reads the trend and market structure on your chart</li><li>Measures momentum: is price pushing, stalling or turning</li><li>Marks the nearest support and resistance</li><li>Suggests an entry, a stop loss and two take-profit targets sized to your risk style</li><li>Works out the risk-to-reward ratio</li><li>Gives a Buy, Sell or Wait signal with a confidence score</li><li>Estimates your position size (lot size) from your balance and risk %</li><li>Saves every result in your Log</li><li>News pack: upcoming economic events and scenario analysis for gold, indices and USD pairs</li></ul></div></details>
 <label>Pair</label><div class="chips" id="pairs"></div>
 <label>Timeframe</label><div class="chips" id="tfs"></div>
 <div class="drop" id="drop" tabindex="0"><div id="dropIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div><b style="color:var(--text);letter-spacing:.15em">ADD SCREENSHOT</b><br>PNG · JPG · drag in or tap</div></div></div>
@@ -156,8 +178,14 @@ nav a{flex:1;min-width:0;padding:8px 2px}
 <section class="view" id="v-news">
 <div class="ttl">MACRO ENGINE</div><h2>News scanner</h2>
 <div class="state"><b>SCANS</b><span id="balTxt2">–</span></div>
-<div class="card" id="nLock"><h3>Unlock the news scanner</h3><p>One-time access for <b id="nPrice">R250</b>. Request it, send your proof of payment on WhatsApp, and the admin switches it on for your email.</p><button class="btn" id="nReq" style="margin-top:12px">REQUEST ACCESS</button><p id="nMsg" style="margin-top:10px;font-size:13px;color:var(--mut)"></p></div>
-<div id="nRun"><label>Asset</label><div class="chips" id="nAssets"></div><button class="btn" id="nGo">RUN NEWS SCAN · 1 SCAN</button><div id="nRes" style="margin-top:16px"></div></div>
+<div class="card" id="nLock"><h3>News scanner is locked</h3><p>It comes with the <b id="nLockTxt">news pack</b>. It stays on until your scans run out, then you buy the pack again to switch it back on.</p><a class="btn" href="#plans" style="margin-top:12px">SEE PACKS</a></div>
+<div id="nRun"><label>Asset</label><div class="chips" id="nAssets"></div>
+<label>Events</label><div class="chips" id="nFilt"></div>
+<div class="row" style="grid-template-columns:1fr auto;align-items:center;margin-bottom:8px"><span id="evMsg" style="font-size:12px;color:var(--mut)"></span><button class="sm" id="evRef" style="display:none">Refresh calendar</button></div>
+<div id="nEvents"></div>
+<button class="btn" id="nGo" disabled style="margin-top:6px">ANALYSE SELECTED EVENT · 1 SCAN</button>
+<button class="btn ghost" id="nGen" style="margin-top:10px">GENERAL OUTLOOK · 1 SCAN</button>
+<div id="nRes" style="margin-top:16px"></div></div>
 </section>
 
 <section class="view" id="v-history">
@@ -168,25 +196,43 @@ nav a{flex:1;min-width:0;padding:8px 2px}
 
 <section class="view" id="v-account">
 <div class="ttl">TERMINAL</div><h2>Profile</h2>
-<div class="card"><h3>Trader handle</h3><p style="margin-bottom:10px">Saved on this device only.</p><div class="row" style="grid-template-columns:1fr auto;margin:0"><input id="handle" placeholder="your-handle" maxlength="24"><button class="btn" id="sv" style="width:auto;padding:12px 20px">Save</button></div></div>
-<div class="card"><h3>Scans on this device</h3><p id="cnt">0</p></div>
-<div class="card"><h3>Your scans</h3><p id="bal2" style="margin-bottom:12px">–</p>
-<label>Login email</label><p id="emTxt" style="margin:0 0 12px;color:var(--text)">–</p>
-<label>Get a scan pack</label><div id="packs" style="display:grid;gap:8px"></div><p id="reqMsg" style="margin-top:10px;font-size:13px;color:var(--mut)"></p></div>
+<div class="card"><h3>Trader handle</h3><p id="hFull" style="font:700 18px ui-monospace,monospace;letter-spacing:.08em;color:var(--text);margin:6px 0 10px">MOTION-V-</p><p style="margin-bottom:10px">Your handle is MOTION-V- plus your username. Change the username part below. Saved on this device.</p><div class="row" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:center;margin:0"><span style="font:600 13px ui-monospace,monospace;color:var(--mut)">MOTION-V-</span><input id="handle" placeholder="username" maxlength="16"><button class="btn" id="sv" style="width:auto;padding:12px 20px">Save</button></div></div>
+<div class="card"><h3>Your scans</h3><p id="bal2" style="margin-bottom:6px">–</p><p id="newsStat" style="margin-bottom:10px"></p><label>Login email</label><p id="emTxt" style="margin:0 0 12px;color:var(--text)">–</p><a class="btn" href="#plans">GET SCAN PACK</a></div>
+<div class="card"><h3>Voice</h3><label class="chk"><input type="checkbox" id="voiceT"> Speak when the engine starts or stops</label></div>
+<a class="btn ghost" href="#ref" style="margin-bottom:14px">REFERENCE &amp; HELP</a>
 <button class="btn ghost" id="out" style="margin-bottom:14px">Sign out</button>
 <div class="card"><h3>Risk disclaimer</h3><p>MOTIONV2 is an analytical tool. Signals are not financial advice or a guarantee of results. Never risk money you can’t afford to lose.</p></div>
+</section>
+
+<section class="view" id="v-plans">
+<div class="ttl">SCAN PACKS</div><h2>Plans &amp; pricing</h2>
+<div class="card"><h3>What every scan does</h3><ul class="notes"><li>Reads the trend and market structure on your chart</li><li>Measures momentum: is price pushing, stalling or turning</li><li>Marks the nearest support and resistance</li><li>Suggests an entry, a stop loss and two take-profit targets sized to your risk style</li><li>Works out the risk-to-reward ratio</li><li>Gives a Buy, Sell or Wait signal with a confidence score</li><li>Estimates your position size (lot size) from your balance and risk %</li><li>Saves every result in your Log</li><li>News pack: upcoming economic events and scenario analysis for gold, indices and USD pairs</li></ul></div>
+<div id="packGrid"></div>
+<p id="reqMsg" style="margin:12px 0;font-size:13px;color:var(--mut)"></p>
+<div class="card"><h3>How to pay</h3><ol class="notes"><li>Choose a pack and tap REQUEST.</li><li>WhatsApp opens with your message ready. Send it.</li><li>Pay using the payment details shown, or the details we send you on WhatsApp.</li><li>Send your proof of payment in the same chat.</li><li>Once it is checked, your scans are loaded on your login email and your balance updates on the SCAN page.</li></ol><div id="payBox" style="display:none;margin-top:10px"><label>Payment details</label><p id="payInfo" style="white-space:pre-wrap;color:var(--text)"></p></div></div>
+<div class="card"><h3>Prices in US dollars</h3><p>Prices are in South African rand. Dollar amounts are estimates at <b id="rateTxt"></b>. Paying in US dollars? Use the dollar amount shown and confirm the final amount with us on WhatsApp.</p></div>
+<a class="btn askbtn">ASK A QUESTION</a>
+</section>
+
+<section class="view" id="v-ref">
+<div class="ttl">HELP CENTRE</div><h2>Reference</h2>
+<details class="acc"><summary>FAQs</summary><div class="accb"><details class="acc"><summary>What is M O T I O N V2?</summary><div class="accb"><p>A chart-reading tool. You upload a screenshot of a chart and it reads the trend, momentum and key levels, then gives a Buy, Sell or Wait signal with an entry, stop loss and targets. It is an analysis tool, not financial advice.</p></div></details><details class="acc"><summary>What makes a good screenshot?</summary><div class="accb"><p>One clear chart with the candles and the price axis (on the right) visible. Choose the right pair and timeframe before scanning. Avoid heavy indicators covering the candles.</p></div></details><details class="acc"><summary>What does one scan use?</summary><div class="accb"><p>Each chart scan or news check uses 1 scan. If a scan fails, it is given back to you automatically.</p></div></details><details class="acc"><summary>Do my scans expire?</summary><div class="accb"><p>No. Packs are once-off purchases. Your scans stay on your account until they run out, then you buy again to top up.</p></div></details><details class="acc"><summary>What is the News scanner?</summary><div class="accb"><p>It lists upcoming economic events (like CPI, NFP and rate decisions) and analyses the likely scenarios for gold, US indices and USD pairs. It comes with the news pack and stays on until your scans run out.</p></div></details><details class="acc"><summary>Why is the News scanner off?</summary><div class="accb"><p>It is only on while you have scans left from a news pack. When your scans run out it switches off until you buy the news pack again.</p></div></details><details class="acc"><summary>How long until my scans are loaded?</summary><div class="accb"><p>After you send proof of payment on WhatsApp and it is checked, we load the scans on your login email. Your balance updates on the SCAN page.</p></div></details><details class="acc"><summary>What does confidence mean?</summary><div class="accb"><p>How clear the setup looks to the AI. It is not the chance of making a profit.</p></div></details><details class="acc"><summary>Which markets can I scan?</summary><div class="accb"><p>US100, US30, GOLD, BTCUSD, ETHUSD, EURUSD, GBPUSD and USDJPY.</p></div></details><details class="acc"><summary>Can I get a refund?</summary><div class="accb"><p>Packs are once-off purchases. A scan that fails is given back automatically. For any other issue, message us on WhatsApp.</p></div></details></div></details>
+<details class="acc"><summary>Strategy</summary><div class="accb"><p>M O T I O N V2 reads a chart the way a patient trader would, in three steps.</p><h4>1. Trend</h4><p>It looks at the direction and structure of the visible candles: higher highs and higher lows, lower highs and lower lows, or a range.</p><h4>2. Momentum</h4><p>It checks whether price is pushing, stalling or turning around.</p><h4>3. Levels</h4><p>It marks the nearest support and resistance, then suggests an entry, a stop loss and two targets sized to your risk style, with the risk-to-reward ratio.</p><h4>When it says Wait</h4><p>If the setup is unclear, the answer is Wait. Not trading is a valid decision.</p><h4>Good habits</h4><ul><li>Confirm the idea on a higher timeframe.</li><li>Risk a small, fixed percentage of your account per trade.</li><li>Always use the stop loss.</li><li>Check the News tab before big releases such as CPI and NFP.</li></ul><p>No strategy wins every time. Signals are one input, not a promise.</p></div></details>
+<details class="acc"><summary>Risk disclaimer</summary><div class="accb"><p>Trading leveraged products such as forex, gold, indices and crypto carries a high risk of loss and is not suitable for everyone. You can lose more than you expect, fast.</p><p>M O T I O N V2 is an analytical tool. Signals, levels, news scenarios and position size estimates are information only. They are not financial advice, a recommendation or a guarantee of results. The AI can be wrong, and the data it reads can be late or incomplete.</p><p>You are fully responsible for your own trading decisions. Never risk money you cannot afford to lose, and speak to a licensed financial adviser if you need advice.</p></div></details>
+<details class="acc"><summary>Plans &amp; pricing</summary><div class="accb"><ul id="refPlans"></ul><p class="once">Every pack is a once-off purchase. Scans last until they run out, then you buy again.</p><p>Prices are in rand. Dollar amounts use R<span id="refRate"></span> per $1 and are estimates.</p><h4>How to pay</h4><ol class="notes"><li>Choose a pack and tap REQUEST.</li><li>WhatsApp opens with your message ready. Send it.</li><li>Pay using the payment details shown, or the details we send you on WhatsApp.</li><li>Send your proof of payment in the same chat.</li><li>Once it is checked, your scans are loaded on your login email and your balance updates on the SCAN page.</li></ol><p id="refPay" style="white-space:pre-wrap"></p><a class="btn" href="#plans" style="margin-top:8px">SEE PACKS</a></div></details>
+<details class="acc"><summary>Terms of use</summary><div class="accb"><h4>1. The service</h4><p>M O T I O N V2 provides AI-assisted chart and news analysis. By creating an account you agree to these terms.</p><h4>2. Your account</h4><p>Use your own email, keep your password private and do not share your account. You are responsible for what happens on your account.</p><h4>3. Scan packs and payment</h4><p>Packs are once-off purchases. Payment is made outside the app, and scans are loaded manually on your login email after your proof of payment is checked. Scans last until they are used. A scan that fails is given back. The News scanner is included only with the news pack and switches off when the scans from that pack run out.</p><h4>4. Acceptable use</h4><p>Do not abuse, copy, resell, automate or attack the service, and do not upload anything unlawful.</p><h4>5. No financial advice</h4><p>Everything in the app is information only. See the risk disclaimer. You trade at your own risk.</p><h4>6. Availability</h4><p>We try to keep the service running but cannot promise it will always be available or error free. Features, packs and prices may change.</p><h4>7. Liability</h4><p>To the extent the law allows, we are not liable for trading losses or other losses that result from using the service.</p><h4>8. Contact</h4><p>Questions? Use the Ask a question button.</p></div></details>
+<details class="acc"><summary>Privacy policy</summary><div class="accb"><h4>What we collect</h4><p>Your email address, your scan balance and pack requests, and a log of your scans (pair, timeframe, result, confidence and date).</p><h4>Your screenshots</h4><p>Chart screenshots you upload are sent to our AI provider only to produce your analysis. We do not keep your screenshots.</p><h4>How we use it</h4><p>To run your account, load your scans, show your history and give support.</p><h4>Who we share it with</h4><p>Our hosting and database provider and our AI provider, only as needed to run the service. We do not sell your information.</p><h4>Your rights</h4><p>You can ask us to show, correct or delete your information at any time using the Ask a question button.</p><h4>Security</h4><p>We take reasonable steps to protect your information, but no system is perfectly secure.</p></div></details>
+<a class="btn askbtn" style="margin-top:6px">ASK A QUESTION</a>
 </section>
 
 <section class="view" id="v-admin">
 <div class="ttl">CONTROL ROOM</div><h2>Admin</h2>
 <div class="state"><b>STATS</b><span id="stats">–</span></div>
-<div class="card" id="cfgCard"><h3>Shop settings</h3><p style="margin-bottom:10px">Your WhatsApp number (with country code) and your packs.</p>
-<label for="wa">WhatsApp number</label><input id="wa" inputmode="tel" placeholder="27xxxxxxxxx" style="margin-bottom:10px">
-<label>Packs (scans · price text)</label>
-<div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="10"><input placeholder="R350"></div>
-<div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="20"><input placeholder="R500"></div>
-<div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="50"><input placeholder="R1000"></div>
-<label for="np" style="margin-top:6px">News access price</label><input id="np" placeholder="R250" style="margin-bottom:10px">
+<div class="card" id="cfgCard"><h3>Shop settings</h3>
+<label for="wa">WhatsApp number (with country code)</label><input id="wa" inputmode="tel" placeholder="27xxxxxxxxx" style="margin-bottom:10px">
+<label for="zr">US dollar rate (rands per $1)</label><input id="zr" inputmode="decimal" placeholder="17.60" style="margin-bottom:10px">
+<label for="pi">Payment details (shown in How to pay)</label><textarea id="pi" rows="3" maxlength="600" placeholder="Bank, account number, reference..." style="margin-bottom:10px"></textarea>
+<label>Packs</label><div class="pkc"><div class="row" style="margin-bottom:8px"><input class="kn" placeholder="Pack name" maxlength="16"><input class="ks" type="number" placeholder="Scans"></div><div class="row" style="margin-bottom:12px"><input class="kp" type="number" placeholder="Price (R)"><label class="chk"><input type="checkbox" class="kw"> includes News</label></div></div><div class="pkc"><div class="row" style="margin-bottom:8px"><input class="kn" placeholder="Pack name" maxlength="16"><input class="ks" type="number" placeholder="Scans"></div><div class="row" style="margin-bottom:12px"><input class="kp" type="number" placeholder="Price (R)"><label class="chk"><input type="checkbox" class="kw"> includes News</label></div></div><div class="pkc"><div class="row" style="margin-bottom:8px"><input class="kn" placeholder="Pack name" maxlength="16"><input class="ks" type="number" placeholder="Scans"></div><div class="row" style="margin-bottom:12px"><input class="kp" type="number" placeholder="Price (R)"><label class="chk"><input type="checkbox" class="kw"> includes News</label></div></div><div class="pkc"><div class="row" style="margin-bottom:8px"><input class="kn" placeholder="Pack name" maxlength="16"><input class="ks" type="number" placeholder="Scans"></div><div class="row" style="margin-bottom:12px"><input class="kp" type="number" placeholder="Price (R)"><label class="chk"><input type="checkbox" class="kw"> includes News</label></div></div>
 <button class="btn" id="svCfg">Save settings</button></div>
 <label for="srch">Find customer</label><input id="srch" placeholder="search by email" style="margin-bottom:12px">
 <div id="adminList"></div><p class="disc" id="adm"></p>
@@ -205,6 +251,7 @@ nav a{flex:1;min-width:0;padding:8px 2px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+document.querySelectorAll(".wm").forEach(el=>{el.innerHTML=(el.dataset.t||"").split(" ").map((w,i)=>'<i style="--i:'+i+'"'+(w==="V2"?' class="v"':'')+'>'+w+'</i>').join("")});
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const PAIRS=["US100","US30","GOLD","BTCUSD","EURUSD","GBPUSD","USDJPY","ETHUSD"],TFS=["M5","M15","H1","H4","D1"];
 let pair="GOLD",tf="H4",curFile=null;
@@ -215,18 +262,18 @@ const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function route(){
  let v=(location.hash||"#home").slice(1);if(!$("v-"+v)||(v==="admin"&&!isAdmin))v="home";if(!sess)v="login";
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
- document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
- if(v==="history")drawHist();if(v==="admin")loadCusts();if(sess&&(v==="scan"||v==="account"))loadProfile();if(v==="account")drawAcc();scrollTo(0,0);
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===({plans:"account",ref:"account"}[v]||v)));
+ if(v==="history")drawHist();if(v==="admin")loadCusts();if(v==="plans")drawPlans();if(v==="ref")drawRef();if(v==="news"&&sess&&Date.now()-lastEv>1800000)loadEvents(false);if(sess&&(v==="scan"||v==="account"))loadProfile();if(v==="account")drawAcc();scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 /* chips */
 function chips(id,list,get,set){const el=$(id);el.innerHTML="";list.forEach(x=>{const b=document.createElement("button");b.className="chip"+(get()===x?" sel":"");b.textContent=x;b.onclick=()=>{set(x);chips(id,list,get,set)};el.appendChild(b)})}
 chips("pairs",PAIRS,()=>pair,x=>pair=x);chips("tfs",TFS,()=>tf,x=>tf=x);
 /* clock, ticker, engine text */
-setInterval(()=>{$("clk").textContent="ONLINE · "+new Date().toISOString().slice(11,19)+" UTC"},1000);
+setInterval(()=>{$("clk").textContent=""+new Date().toISOString().slice(11,19)+" UTC"},1000);
 $("mq").innerHTML=(PAIRS.map(p=>"<b>"+p+"</b> · "+TFS.join(" ")).join("")+" ").repeat(2);
 const msgs=["mapping higher-timeframe structure","tracking momentum shifts","marking support and resistance","grading setup quality","standing by for your screenshot"];let mi=0;
-setInterval(()=>{const m=$("msg");m.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;m.textContent=msgs[mi];m.style.opacity=1},300)},2800);
+setInterval(()=>{if(!engineOn)return;const m=$("msg");m.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;m.textContent=msgs[mi];m.style.opacity=1},300)},2800);
 /* upload */
 const drop=$("drop"),file=$("file");
 drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==="Enter")file.click()};
@@ -237,7 +284,8 @@ function load(f){if(!f||!f.type.startsWith("image/"))return;curFile=f;const r=ne
 async function prep(f){const bm=await createImageBitmap(f),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.85))}
 /* scan */
 $("scan").onclick=async()=>{
- if(!isAdmin&&left()<=0){$("res").innerHTML='<div class="card"><p>You have no scans left. Open the YOU tab to get a pack.</p></div>';return}
+ if(!engineOn){$("res").innerHTML='<div class="card"><p>The engine is off. Start it on Home first.</p></div>';return}
+ if(!isAdmin&&left()<=0){$("res").innerHTML='<div class="card"><p>You have no scans left. <a href="#plans" style="color:var(--b)">Get a scan pack</a>.</p></div>';return}
  const res=$("res");$("scan").disabled=true;drop.classList.add("busy");
  res.innerHTML='<div class="card"><ul class="stp"><li>Reading chart image</li><li>Detecting trend &amp; structure</li><li>Mapping support &amp; resistance</li><li>Building signal</li></ul></div>';
  const li=res.querySelectorAll("li");let i=0;const t=setInterval(()=>{if(i<li.length)li[i++].classList.add("on")},1500);
@@ -261,13 +309,11 @@ function show(o){
  lv+='<div>Support<b>'+f(o.support)+'</b></div><div>Resistance<b>'+f(o.resistance)+'</b></div>';
  const rs=(Array.isArray(o.reasons)?o.reasons:[]).slice(0,4).map(x=>"<li>"+esc(x)+"</li>").join("");
  res.innerHTML='<div class="card"><div class="sig"><span class="badge '+dir+'">'+dir+'</span><span style="color:var(--mut);font-size:14px">'+esc(pair)+' · '+esc(tf)+'</span></div><label>Confidence · '+conf+'%</label><div class="bar"><i style="width:'+conf+'%"></i></div>'+(o.trend?'<p style="margin-bottom:12px">Trend: '+esc(o.trend)+'</p>':'')+'<div class="lv">'+lv+'</div><ul class="notes">'+rs+'</ul><div class="fine">AI read of your screenshot. Not financial advice; confirm on your own chart and manage risk.</div></div>';
- const h=ld();h.unshift({t:Date.now(),pair,tf,dir,conf,entry:e});sv("mv2h",JSON.stringify(h.slice(0,40)));
+ addCalc(o,dir);const h=ld();h.unshift({t:Date.now(),pair,tf,dir,conf,entry:e});sv("mv2h",JSON.stringify(h.slice(0,40)));
 }
 /* history & account */
 function drawHist(){const h=ld();$("hl").innerHTML=h.length?h.map(x=>'<div class="card hist"><div><b>'+esc(x.pair)+' · '+esc(x.tf)+'</b><small>'+new Date(x.t).toLocaleString()+' · '+esc(x.conf)+'%</small></div><span class="badge '+(["BUY","SELL","WAIT"].includes(x.dir)?x.dir:"WAIT")+'">'+esc(x.dir)+'</span></div>').join(""):'<div class="empty">No scans yet. Your signals will appear here.</div>'}
 $("clr").onclick=()=>{sv("mv2h","[]");drawHist()};
-function drawAcc(){$("cnt").textContent=ld().length+" saved scans";try{$("handle").value=localStorage.getItem("mv2n")||""}catch(e){}}
-$("sv").onclick=()=>{sv("mv2n",$("handle").value.trim());$("sv").textContent="Saved ✓";setTimeout(()=>$("sv").textContent="Save",1400)};
 /* animated chart background */
 (function(){
  const cv=$("bg"),cx=cv.getContext("2d");let W,H;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener("resize",rs);
@@ -292,16 +338,20 @@ $("sv").onclick=()=>{sv("mv2n",$("handle").value.trim());$("sv").textContent="Sa
 /* Supabase: accounts, packs & admin */
 const SUPABASE_URL="https://nccyeutqirymjuhzwnog.supabase.co",SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jY3lldXRxaXJ5bWp1aHp3bm9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Mjk3MjAsImV4cCI6MjExMzIwNTcyMH0.rJAipOR76_2kiJwL-kOpqGaXIKV7Sxk_NCqzXj1QUpU";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let sess=null,me=null,isAdmin=false,mode="in",custs=[],cfg={whatsapp:"",packs:[{scans:10,price:""},{scans:20,price:""},{scans:50,price:""}]};
+let sess=null,me=null,isAdmin=false,mode="in",custs=[],engineOn=false,voiceOn=true,cfg={whatsapp:"",zar_per_usd:17.6,pay_info:"",packs:null};
+const DEF=[{name:"ORBIT",scans:10,price:350,news:false},{name:"VELOCITY",scans:20,price:500,news:false},{name:"APEX",scans:50,price:1000,news:false},{name:"PULSE",scans:5,price:250,news:true}];
+const packs=()=>(Array.isArray(cfg.packs)&&cfg.packs[0]&&cfg.packs[0].name?cfg.packs:DEF).filter(p=>Number(p.scans)>0);
 const left=()=>isAdmin?Infinity:Math.max(0,me?me.scans:0);
-const say=m=>{$("reqMsg").textContent=m};
-function refreshBtn(){$("scan").disabled=!curFile||(!isAdmin&&left()<=0)}
+const rate=()=>Number(cfg.zar_per_usd)>0?Number(cfg.zar_per_usd):17.6;
+const usd=z=>"≈ $"+(z/rate()).toFixed(2);
+const sayP=m=>{$("reqMsg").textContent=m};
+const waUrl=t=>{const n=String(cfg.whatsapp||"").replace(/\D/g,"");return n?"https://wa.me/"+n+"?text="+encodeURIComponent(t):""};
+function refreshBtn(){$("scan").disabled=!curFile||!engineOn||(!isAdmin&&left()<=0);$("engHint").style.display=engineOn?"none":""}
 async function loadProfile(){if(!sess)return;const{data}=await sb.from("profiles").select("*").eq("id",sess.user.id).single();if(data){me=data;isAdmin=!!data.is_admin}renderAll()}
-async function loadCfg(){const{data}=await sb.from("config").select("*").eq("id",1).single();if(data){cfg=data;renderAll()}}
+async function loadCfg(){const{data}=await sb.from("config").select("*").eq("id",1).single();if(data){cfg=Object.assign(cfg,data);renderAll()}}
 async function loadCusts(){if(!isAdmin)return;const{data}=await sb.from("profiles").select("*").order("created_at",{ascending:false});custs=data||[];renderAdmin()}
 async function start(){if(sess){await loadProfile();await loadCfg();await loadCusts()}else{me=null;isAdmin=false}renderAll();route()}
 sb.auth.onAuthStateChange((_e,s)=>{sess=s;setTimeout(start,0)});
-/* login */
 function setMode(m){mode=m;$("tIn").classList.toggle("sel",m==="in");$("tUp").classList.toggle("sel",m==="up");$("lgo").textContent=m==="in"?"ENTER TERMINAL":"CREATE ACCOUNT"}
 $("tIn").onclick=()=>setMode("in");$("tUp").onclick=()=>setMode("up");
 $("lgo").onclick=async()=>{
@@ -313,39 +363,88 @@ $("lgo").onclick=async()=>{
  msg.textContent=(mode==="up"&&!r.data.session)?"Account created. Check your email to confirm it, then sign in.":"";
 };
 $("out").onclick=()=>sb.auth.signOut();
-/* customer side */
+/* trader handle */
+const hKey=()=>"mv2n_"+(sess?sess.user.id:"x");
+const hdef=()=>sess?String(sess.user.email||"").split("@")[0].replace(/[^A-Za-z0-9]/g,"").slice(0,14).toUpperCase():"";
+function hname(){let v="";try{v=localStorage.getItem(hKey())||""}catch(e){}v=v.replace(/[^A-Za-z0-9_]/g,"").slice(0,16).toUpperCase();return"MOTION-V-"+(v||hdef()||"TRADER")}
+function drawAcc(){$("handle").value=hname().slice(9);$("hFull").textContent=hname()}
+$("sv").onclick=()=>{const v=$("handle").value.replace(/[^A-Za-z0-9_]/g,"").slice(0,16).toUpperCase();sv(hKey(),v);drawAcc();renderAll();$("sv").textContent="Saved ✓";setTimeout(()=>$("sv").textContent="Save",1400)};
+/* voice + engine */
+try{voiceOn=localStorage.getItem("mv2voice")!=="0"}catch(e){}
+$("voiceT").checked=voiceOn;$("voiceT").onchange=()=>{voiceOn=$("voiceT").checked;sv("mv2voice",voiceOn?"1":"0");if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()};
+function speak(t){if(!voiceOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=.9;speechSynthesis.speak(u)}catch(e){}}
+function paintEngine(){
+ $("orb").classList.toggle("off",!engineOn);$("engBtn").textContent=engineOn?"STOP ENGINE":"START ENGINE";$("engBtn").classList.toggle("engon",engineOn);
+ $("msg").textContent=engineOn?msgs[mi]:"stopped · tap START ENGINE";refreshBtn();
+}
+function setEngine(on,voice){engineOn=on;sv("mv2eng",on?"1":"0");paintEngine();if(voice)speak(on?"MOTION V2 is online and ready to operate.":"MOTION V2 turned off.")}
+try{engineOn=localStorage.getItem("mv2eng")==="1"}catch(e){}
+$("engBtn").onclick=()=>setEngine(!engineOn,true);
+$("goScan").onclick=()=>{if(!engineOn)setEngine(true,true)};
+/* render */
 function renderAll(){
- const l=left();
+ const l=left(),np=packs().find(p=>p.news);
  $("nav").style.display=sess?"":"none";
- $("balTxt").innerHTML=isAdmin?"Admin · unlimited":l>0?"<b>"+l+"</b> left":'0 left · <a href="#account" style="color:var(--b)">get a pack</a>';
+ $("balTxt").innerHTML=isAdmin?"Admin · unlimited":l>0?"<b>"+l+"</b> left":'0 left · <a href="#plans" style="color:var(--b)">get a pack</a>';
+ $("balTxt2").innerHTML=$("balTxt").innerHTML;
  $("bal2").textContent=isAdmin?"Admin (unlimited scans)":l+" scans left";
- $("emTxt").textContent=sess?sess.user.email:"–";
+ $("newsStat").textContent=isAdmin?"News scanner: on (admin)":hasNews()?"News scanner: ON until your scans run out":"News scanner: OFF"+(np?" (comes with the "+np.name+" pack)":"");
+ $("emTxt").textContent=sess?sess.user.email:"–";$("hdl").textContent=sess?hname():"–";if(sess)$("hFull").textContent=hname();
  $("navAdmin").style.display=isAdmin?"":"none";
- if(me&&me.requested_scans&&!$("reqMsg").textContent)say("Pending request: "+me.requested_scans+" scans. Send your proof of payment on WhatsApp.");
- drawPacks();refreshBtn();if(isAdmin){renderAdmin();fillCfg()}drawNews()
+ drawPlans();refreshBtn();if(isAdmin){renderAdmin();fillCfg()}drawNews();
 }
-function drawPacks(){
- const P=$("packs"),k=JSON.stringify(cfg.packs);if(P.dataset.k===k)return;P.dataset.k=k;
- P.innerHTML=(cfg.packs||[]).filter(x=>Number(x.scans)>0).map(x=>'<button class="btn ghost" data-pk="'+esc(Number(x.scans))+'">'+esc(Number(x.scans))+' scans'+(x.price?' · '+esc(x.price):'')+'</button>').join("");
+/* plans, reference, ask */
+function setAsk(){const u=waUrl("Hi, I have a question about MOTION V2. My login email: "+(sess?sess.user.email:"")+".");document.querySelectorAll(".askbtn").forEach(a=>{if(u){a.href=u;a.target="_blank";a.rel="noopener";a.textContent="ASK A QUESTION ON WHATSAPP"}else{a.removeAttribute("href");a.textContent="ASK A QUESTION (WhatsApp not set yet)"}})}
+function drawPlans(){
+ $("packGrid").innerHTML=packs().map((p,i)=>{const pr=Number(p.price)||0;return'<div class="card pack'+(p.news?' hot':'')+'"><div class="ttl">'+(p.news?'NEWS INCLUDED':'SCAN PACK')+'</div><h3 class="pn">'+esc(p.name)+'</h3><div class="pp">R'+esc(pr)+'<span>'+usd(pr)+'</span></div><p>'+esc(Number(p.scans))+' chart scans'+(p.news?' + News scanner':'')+'</p><p class="once">'+(p.news?'Once-off. News stays on until your scans run out. Buy again to switch it back on.':'Once-off. Your scans last until they run out. Buy again to top up.')+'</p><button class="btn" data-pk="'+i+'">REQUEST '+esc(p.name)+'</button></div>'}).join("");
+ $("rateTxt").textContent="R"+rate().toFixed(2)+" = $1";$("payInfo").textContent=cfg.pay_info||"";$("payBox").style.display=cfg.pay_info?"":"none";setAsk();
 }
-$("packs").onclick=async e=>{
- const b=e.target.closest("button[data-pk]");if(!b)return;const n=Number(b.dataset.pk);
- const{error}=await sb.rpc("request_pack",{n});if(error){say("Couldn’t send the request. Please try again.");return}
+function drawRef(){
+ $("refPlans").innerHTML=packs().map(p=>'<li><b>'+esc(p.name)+'</b>: '+esc(Number(p.scans))+' scans'+(p.news?' + News scanner':'')+' · R'+esc(Number(p.price)||0)+' ('+usd(Number(p.price)||0)+')</li>').join("");
+ $("refRate").textContent=rate().toFixed(2);$("refPay").textContent=cfg.pay_info||"Payment details are sent to you on WhatsApp.";setAsk();
+}
+$("packGrid").onclick=async e=>{
+ const b=e.target.closest("button[data-pk]");if(!b)return;const p=packs()[Number(b.dataset.pk)];if(!p)return;
+ const{error}=await sb.rpc("request_pack_v2",{n:Number(p.scans),pack:String(p.name),with_news:!!p.news});
+ if(error){sayP("Couldn’t send the request. Please try again.");return}
  await loadProfile();
- const num=String(cfg.whatsapp||"").replace(/\D/g,"");
- if(!num){say("Request sent. The admin hasn’t added a WhatsApp number yet.");return}
- const url="https://wa.me/"+num+"?text="+encodeURIComponent("Hi, I’d like the "+n+"-scan pack on MOTIONV2. My login email: "+sess.user.email+". Proof of payment attached.");
- $("reqMsg").innerHTML='Request sent for '+n+' scans. <a href="'+url+'" target="_blank" rel="noopener" style="color:var(--b)">Open WhatsApp</a> and send your proof of payment. Scans are loaded on your email once it is checked.';
+ const u=waUrl("Hi, I’d like the "+p.name+" pack (R"+p.price+", "+p.scans+" scans"+(p.news?" + News scanner":"")+"). My login email: "+sess.user.email+". Trader: "+hname()+". Proof of payment attached.");
+ $("reqMsg").innerHTML=u?'Request sent for '+esc(p.name)+'. <a href="'+u+'" target="_blank" rel="noopener" style="color:var(--b)">Open WhatsApp</a>, pay using the guide below, and send your proof of payment.':'Request sent. The admin hasn’t added a WhatsApp number yet.';
 };
-/* admin side */
+/* position size */
+const CV={GOLD:100,EURUSD:100000,GBPUSD:100000,US100:1,US30:1,BTCUSD:1,ETHUSD:1};
+function addCalc(o,dir){
+ const e=Number(o.entry),sl=Number(o.stop_loss);
+ if(dir==="WAIT"||o.entry==null||o.stop_loss==null||!isFinite(e)||!isFinite(sl)||e===sl)return;
+ let sv0={};try{sv0=JSON.parse(localStorage.getItem("mv2calc")||"{}")}catch(x){}
+ const d=document.createElement("div");d.className="card calc";
+ d.innerHTML='<h3>Position size</h3><div class="row" style="margin-top:10px"><div><label>Account balance</label><input id="cb" inputmode="decimal" placeholder="e.g. 5000"></div><div><label>Currency</label><select id="cc"><option>ZAR</option><option>USD</option></select></div></div><div class="row"><div><label>Risk per trade %</label><input id="cr" inputmode="decimal"></div><div><label>Risk amount</label><p id="cra" style="font-size:17px;color:var(--text);padding-top:10px">–</p></div></div><div class="lv" id="cout"></div><div class="fine">Estimate using common MT5 contract sizes. Check your broker’s lot rules before you trade.</div>';
+ $("res").appendChild(d);
+ $("cb").value=sv0.b||"";$("cc").value=sv0.c||"ZAR";$("cr").value=sv0.r||"1";
+ const calc=()=>{
+  const bal=parseFloat($("cb").value),rp=parseFloat($("cr").value),cur=$("cc").value;
+  sv("mv2calc",JSON.stringify({b:$("cb").value,c:cur,r:$("cr").value}));
+  if(!(bal>0)||!(rp>0)){$("cra").textContent="–";$("cout").innerHTML="";return}
+  const risk=bal*rp/100,riskUsd=cur==="ZAR"?risk/rate():risk,dist=Math.abs(e-sl),per=pair==="USDJPY"?100000/e:(CV[pair]||1),lots=Math.floor(riskUsd/(dist*per)*100)/100;
+  $("cra").textContent=(cur==="ZAR"?"R":"$")+risk.toFixed(2);
+  $("cout").innerHTML='<div>Lot size<b>'+(lots>0?lots.toFixed(2):"< 0.01")+'</b></div><div>Stop distance<b>'+dist.toPrecision(5)+'</b></div>';
+ };
+ ["cb","cc","cr"].forEach(id=>{$(id).oninput=calc;$(id).onchange=calc});calc();
+}
+/* admin */
+async function adminLoad(id,n,name,withNews){
+ const{error}=await sb.rpc("admin_add_scans",{target:id,n,note:name||null,with_news:!!withNews});
+ $("adm").textContent=error?"Couldn’t update scans.":"Scans updated.";await loadCusts();
+}
 function fillCfg(){
  if($("cfgCard").contains(document.activeElement))return;
- $("wa").value=cfg.whatsapp||"";$("np").value=cfg.news_price||"R250";
- document.querySelectorAll(".pk").forEach((r,i)=>{const p=(cfg.packs||[])[i]||{},x=r.querySelectorAll("input");x[0].value=p.scans||"";x[1].value=p.price||""})
+ $("wa").value=cfg.whatsapp||"";$("zr").value=cfg.zar_per_usd||"";$("pi").value=cfg.pay_info||"";
+ const P=Array.isArray(cfg.packs)&&cfg.packs[0]&&cfg.packs[0].name?cfg.packs:DEF;
+ document.querySelectorAll(".pkc").forEach((r,i)=>{const p=P[i]||{};r.querySelector(".kn").value=p.name||"";r.querySelector(".ks").value=p.scans||"";r.querySelector(".kp").value=p.price||"";r.querySelector(".kw").checked=!!p.news})
 }
 $("svCfg").onclick=async()=>{
- const packs=[...document.querySelectorAll(".pk")].map(r=>{const x=r.querySelectorAll("input");return{scans:Number(x[0].value)||0,price:x[1].value.trim()}});
- const{error}=await sb.from("config").update({whatsapp:$("wa").value.replace(/[^\d]/g,""),packs,news_price:$("np").value.trim()||"R250"}).eq("id",1);
+ const pk=[...document.querySelectorAll(".pkc")].map(r=>({name:r.querySelector(".kn").value.trim().toUpperCase().slice(0,16),scans:Number(r.querySelector(".ks").value)||0,price:Number(r.querySelector(".kp").value)||0,news:r.querySelector(".kw").checked})).filter(p=>p.name&&p.scans>0);
+ const{error}=await sb.from("config").update({whatsapp:$("wa").value.replace(/[^\d]/g,""),zar_per_usd:Number($("zr").value)||17.6,pay_info:$("pi").value.trim().slice(0,600),packs:pk}).eq("id",1);
  $("adm").textContent=error?"Couldn’t save settings.":"Settings saved.";if(!error)loadCfg();
 };
 function renderAdmin(){
@@ -354,59 +453,82 @@ function renderAdmin(){
  const fa=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.c:null;
  $("stats").textContent=custs.length+" customers · "+custs.reduce((a,c)=>a+(c.total_loaded||0),0)+" scans loaded";
  const rows=custs.filter(c=>!q||String(c.email||"").toLowerCase().includes(q)).sort((a,b)=>((b.requested_scans>0)-(a.requested_scans>0))||String(a.email).localeCompare(String(b.email)));
- L.innerHTML=rows.length?rows.map(c=>{const id=esc(c.id),rq=Number(c.requested_scans)||0;return'<div class="card cust"><div><b>'+esc(c.email)+'</b>'+(rq?'<span class="tag">REQUEST '+rq+'</span>':'')+(c.news_requested&&!c.news_access?'<span class="tag">NEWS REQUEST</span>':'')+'<small>loaded '+(c.total_loaded||0)+' · used '+(c.total_used||0)+' · left '+(c.scans||0)+'</small></div><div class="acts">'+(rq?'<button class="sm hot" data-id="'+id+'" data-n="'+rq+'">Load '+rq+'</button>':'')+[10,20,50].map(n=>'<button class="sm" data-id="'+id+'" data-n="'+n+'">+'+n+'</button>').join("")+'<button class="sm'+(c.news_access?' hot':'')+'" data-id="'+id+'" data-news="'+(c.news_access?0:1)+'">News: '+(c.news_access?'ON':'OFF')+'</button><input data-c="'+id+'" type="number" placeholder="±"><button class="sm" data-id="'+id+'" data-custom="1">Add</button></div></div>'}).join(""):'<div class="empty">No customers yet. They appear here after they sign up.</div>';
+ L.innerHTML=rows.length?rows.map(c=>{const id=esc(c.id),rq=Number(c.requested_scans)||0,rn=esc(c.requested_pack||rq+" scans");return'<div class="card cust"><div><b>'+esc(c.email)+'</b>'+(rq?'<span class="tag">REQUEST '+rn+'</span>':'')+'<small>loaded '+(c.total_loaded||0)+' · used '+(c.total_used||0)+' · left '+(c.scans||0)+' · news '+(c.news_access?'ON':'OFF')+'</small></div><div class="acts">'+(rq?'<button class="sm hot" data-id="'+id+'" data-n="'+rq+'" data-name="'+esc(c.requested_pack||"")+'" data-wn="'+(c.requested_news?1:0)+'">Load '+rn+'</button>':'')+packs().map((p,i)=>'<button class="sm" data-id="'+id+'" data-pi="'+i+'">'+esc(p.name)+'</button>').join("")+'<input data-c="'+id+'" type="number" placeholder="±"><button class="sm" data-id="'+id+'" data-custom="1">Add</button><button class="sm'+(c.news_pack?' hot':'')+'" data-id="'+id+'" data-news="'+(c.news_pack?0:1)+'">News: '+(c.news_pack?'ON':'OFF')+'</button></div></div>'}).join(""):'<div class="empty">No customers yet. They appear here after they sign up.</div>';
  L.querySelectorAll("input[data-c]").forEach(i=>{if(keep[i.dataset.c])i.value=keep[i.dataset.c]});
  if(fa){const e=L.querySelector('input[data-c="'+CSS.escape(fa)+'"]');if(e)e.focus()}
 }
 $("srch").oninput=renderAdmin;
 $("adminList").onclick=async e=>{
- const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
- if(b.dataset.news!==undefined){b.disabled=true;const{error}=await sb.rpc("admin_set_news",{target:id,allow:b.dataset.news==="1"});$("adm").textContent=error?"Couldn’t change news access.":"News access updated.";await loadCusts();b.disabled=false;return}
- let n=Number(b.dataset.n);
- if(b.dataset.custom){const i=$("adminList").querySelector('input[data-c="'+CSS.escape(id)+'"]');n=parseInt(i.value,10);i.value=""}
- if(!n)return;b.disabled=true;
- const{error}=await sb.rpc("admin_add_scans",{target:id,n,note:null});
- $("adm").textContent=error?"Couldn’t update scans.":"Scans updated.";await loadCusts();b.disabled=false;
+ const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;b.disabled=true;
+ try{
+  if(b.dataset.news!==undefined){const{error}=await sb.rpc("admin_set_news",{target:id,allow:b.dataset.news==="1"});$("adm").textContent=error?"Couldn’t change news access.":"News access updated.";await loadCusts()}
+  else if(b.dataset.pi!==undefined){const p=packs()[Number(b.dataset.pi)];if(p)await adminLoad(id,Number(p.scans),p.name,p.news)}
+  else if(b.dataset.wn!==undefined){await adminLoad(id,Number(b.dataset.n),b.dataset.name,b.dataset.wn==="1")}
+  else if(b.dataset.custom){const i=$("adminList").querySelector('input[data-c="'+CSS.escape(id)+'"]'),n=parseInt(i.value,10);i.value="";if(n)await adminLoad(id,n,"manual",false)}
+ }finally{b.disabled=false}
 };
 /* NEWS scanner */
 const ASSETS=["GOLD","US100","US30","EURUSD","GBPUSD","USDJPY"];let nAsset="GOLD";
-chips("nAssets",ASSETS,()=>nAsset,x=>nAsset=x);
+chips("nAssets",ASSETS,()=>nAsset,x=>{nAsset=x;drawEvents()});
+const FL=["ALL EVENTS","SELECTED ASSET"];let fl=FL[0],evs=[],evUpd=null,selEv=-1,lastEv=0,curEvTitle="";
+chips("nFilt",FL,()=>fl,x=>{fl=x;drawEvents()});
 const hasNews=()=>isAdmin||!!(me&&me.news_access);
 function drawNews(){
- const ok=hasNews();$("nLock").style.display=ok?"none":"";$("nRun").style.display=ok?"":"none";
- $("nPrice").textContent=cfg.news_price||"R250";$("balTxt2").innerHTML=$("balTxt").innerHTML;
- if(!ok&&me&&me.news_requested&&!$("nMsg").textContent)$("nMsg").textContent="Request sent. Send your proof of payment on WhatsApp and wait for the admin to switch it on.";
+ const ok=hasNews();$("nLock").style.display=ok?"none":"";$("nRun").style.display=ok?"":"none";$("evRef").style.display=isAdmin?"":"none";
+ const np=packs().find(p=>p.news);$("nLockTxt").textContent=np?np.name+" pack (R"+(Number(np.price)||0)+", "+Number(np.scans)+" scans + News scanner)":"news pack";
 }
-$("nReq").onclick=async()=>{
- const{error}=await sb.rpc("request_news");if(error){$("nMsg").textContent="Couldn’t send the request. Please try again.";return}
- await loadProfile();
- const num=String(cfg.whatsapp||"").replace(/\D/g,"");
- if(!num){$("nMsg").textContent="Request sent. The admin hasn’t added a WhatsApp number yet.";return}
- const url="https://wa.me/"+num+"?text="+encodeURIComponent("Hi, I’d like access to the MOTIONV2 news scanner ("+(cfg.news_price||"R250")+"). My login email: "+sess.user.email+". Proof of payment attached.");
- $("nMsg").innerHTML='Request sent. <a href="'+url+'" target="_blank" rel="noopener" style="color:var(--b)">Open WhatsApp</a> and send your proof of payment. The admin switches access on once it is checked.';
-};
-$("nGo").onclick=async()=>{
+async function loadEvents(force){
+ if(!hasNews())return;
+ $("evMsg").textContent="Loading events… this can take up to a minute";
+ try{
+  const{data,error}=await sb.functions.invoke("events",{body:{force:!!force}});
+  if(error){let m="Couldn’t load the events.";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(x){}$("evMsg").textContent=m;return}
+  evs=Array.isArray(data.events)?data.events:[];evUpd=data.updated_at;selEv=-1;lastEv=Date.now();drawEvents();
+ }catch(e){$("evMsg").textContent="Couldn’t load the events."}
+}
+const fmtDay=d=>{const t=new Date(d+"T00:00:00");return isNaN(t)?d:t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})};
+function drawEvents(){
+ const L=$("nEvents");if(!L)return;
+ const list=evs.map((e,i)=>({e,i})).filter(x=>fl===FL[0]||(Array.isArray(x.e.assets)&&x.e.assets.includes(nAsset)));
+ if(evUpd)$("evMsg").textContent=evs.length+" events · updated "+new Date(evUpd).toLocaleString();
+ $("nGo").disabled=selEv<0;
+ if(!list.length){L.innerHTML='<div class="empty">'+(evs.length?"No events for this asset. Try ALL EVENTS.":"No events loaded yet.")+'</div>';return}
+ let day="",h="";
+ list.forEach(({e,i})=>{
+  if(e.date!==day){day=e.date;h+='<div class="ttl" style="margin-top:12px">'+esc(fmtDay(day))+'</div>'}
+  h+='<div class="card evc'+(i===selEv?' sel':'')+'" data-i="'+i+'"><b>'+esc(e.event||"")+'</b><span class="tag">'+esc(e.impact||"")+'</span><small>'+esc([e.time,e.currency,e.forecast?"Forecast "+e.forecast:"",e.previous?"Previous "+e.previous:""].filter(Boolean).join(" · "))+'</small></div>';
+ });
+ L.innerHTML=h;
+}
+$("nEvents").onclick=e=>{const c=e.target.closest(".evc");if(!c)return;selEv=Number(c.dataset.i);drawEvents()};
+$("evRef").onclick=()=>loadEvents(true);
+$("nGo").onclick=()=>runNews(true);$("nGen").onclick=()=>runNews(false);
+async function runNews(useEv){
  const R=$("nRes");
+ if(useEv&&selEv<0)return;
+ if(!engineOn){R.innerHTML='<div class="card"><p>The engine is off. Start it on Home first.</p></div>';return}
  if(!isAdmin&&left()<=0){R.innerHTML='<div class="card"><p>You have no scans left. Open the YOU tab to get a pack.</p></div>';return}
- $("nGo").disabled=true;
- R.innerHTML='<div class="card"><ul class="stp"><li>Searching the latest releases</li><li>Reading the market story</li><li>Building scenarios</li></ul></div>';
+ const ev=useEv?evs[selEv]:null;curEvTitle=ev?String(ev.event||""):"";
+ $("nGo").disabled=true;$("nGen").disabled=true;
+ R.innerHTML='<div class="card"><ul class="stp"><li>Searching the latest information</li><li>Reading the market story</li><li>Building scenarios</li></ul></div>';
  const li=R.querySelectorAll("li");let i=0;const t=setInterval(()=>{if(i<li.length)li[i++].classList.add("on")},2500);
  let o=null,why="";
- try{const{data,error}=await sb.functions.invoke("news",{body:{asset:nAsset}});
+ try{const{data,error}=await sb.functions.invoke("news",{body:{asset:nAsset,event:ev}});
   if(error){let m="the scan failed, please try again";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(x){}why=m}else o=data.result}
  catch(e){why="the scan failed, please try again"}
- clearInterval(t);await loadProfile();$("nGo").disabled=false;
+ clearInterval(t);await loadProfile();$("nGen").disabled=false;drawEvents();
  if(o)showNews(o);else R.innerHTML='<div class="card"><p>Couldn’t run it: '+esc(why)+'.</p></div>';
-};
+}
 function showNews(o){
  const b=["BULLISH","BEARISH","NEUTRAL"].includes(o.bias)?o.bias:"NEUTRAL",cls={BULLISH:"BUY",BEARISH:"SELL",NEUTRAL:"WAIT"}[b],conf=Math.max(0,Math.min(100,Math.round(Number(o.confidence)||50)));
  const L=v=>Array.isArray(v)?v:[];
  const up=L(o.upcoming).slice(0,5).map(x=>'<div class="card" style="margin:0 0 8px;padding:14px"><b>'+esc(x.event||"")+'</b><span class="tag">'+esc(x.impact||"")+'</span><small style="display:block;color:var(--mut)">'+esc(x.date||"")+'</small><p style="margin-top:6px">If stronger: '+esc(x.if_hot||"–")+'</p><p>If weaker: '+esc(x.if_cold||"–")+'</p></div>').join("");
  const rc=L(o.recent).slice(0,3).map(x=>'<li><b>'+esc(x.event||"")+'</b>: '+esc(x.result||"")+(x.effect?' · '+esc(x.effect):'')+'</li>').join("");
- const rk=L(o.risks).slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join("");
- $("nRes").innerHTML='<div class="card"><div class="sig"><span class="badge '+cls+'" style="font-size:22px">'+b+'</span><span style="color:var(--mut);font-size:14px">'+esc(nAsset)+'</span></div><label>Confidence · '+conf+'%</label><div class="bar"><i style="width:'+conf+'%"></i></div><p style="color:var(--text)">'+esc(o.summary||"")+'</p></div>'+(up?'<div class="ttl">UPCOMING EVENTS</div>'+up:'')+(rc?'<div class="card"><h3>Recent releases</h3><ul class="notes">'+rc+'</ul></div>':'')+(rk?'<div class="card"><h3>Risks</h3><ul class="notes">'+rk+'</ul></div>':'')+'<div class="fine">Scenario read from public news, not a prediction or financial advice. Data can be late or wrong, so confirm on an official calendar.</div>';
+ const sc=L(o.scenarios).slice(0,4).map(x=>'<div class="card" style="margin:0 0 8px;padding:14px"><b>'+esc(x.outcome||"")+'</b><p style="margin-top:4px">'+esc(x.reaction||"")+'</p></div>').join("");
+ const rk=L(o.watch).slice(0,3).concat(L(o.risks).slice(0,4)).map(x=>'<li>'+esc(x)+'</li>').join("");
+ $("nRes").innerHTML='<div class="card"><div class="sig"><span class="badge '+cls+'" style="font-size:22px">'+b+'</span><span style="color:var(--mut);font-size:14px">'+esc(nAsset+(curEvTitle?" · "+curEvTitle:""))+'</span></div><label>Confidence · '+conf+'%</label><div class="bar"><i style="width:'+conf+'%"></i></div><p style="color:var(--text)">'+esc(o.summary||"")+'</p></div>'+(sc?'<div class="ttl">SCENARIOS</div>'+sc:'')+(up?'<div class="ttl">UPCOMING EVENTS</div>'+up:'')+(rc?'<div class="card"><h3>Recent releases</h3><ul class="notes">'+rc+'</ul></div>':'')+(rk?'<div class="card"><h3>Watch &amp; risks</h3><ul class="notes">'+rk+'</ul></div>':'')+'<div class="fine">Scenario read from public news, not a prediction or financial advice. Data can be late or wrong, so confirm on an official calendar.</div>';
 }
-renderAll();
+renderAll();paintEngine();
 </script>
 </body>
 </html>
