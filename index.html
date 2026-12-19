@@ -70,7 +70,7 @@ input,select{width:100%;background:var(--s2);color:var(--text);border:1px solid 
 .hist{display:flex;justify-content:space-between;align-items:center;gap:10px}.hist .badge{font-size:15px;padding:3px 12px}.hist small{color:var(--mut);display:block}
 .empty{text-align:center;color:var(--mut);padding:30px 0}
 nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;display:flex;gap:4px;padding:8px;background:var(--s1);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 40px -10px #000}
-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:18px;color:var(--mut);text-decoration:none;font:11px ui-monospace,monospace;letter-spacing:.14em;transition:.3s}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:18px;color:var(--mut);text-decoration:none;font:10px ui-monospace,monospace;letter-spacing:.06em;transition:.3s}
 nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}
 .disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
@@ -122,6 +122,13 @@ nav a.on{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}
 <div id="res" style="margin-top:16px"></div>
 </section>
 
+<section class="view" id="v-news">
+<div class="ttl">MACRO ENGINE</div><h2>News scanner</h2>
+<div class="state"><b>SCANS</b><span id="balTxt2">–</span></div>
+<div class="card" id="nLock"><h3>Unlock the news scanner</h3><p>One-time access for <b id="nPrice">R250</b>. Request it, send your proof of payment on WhatsApp, and the admin switches it on for your email.</p><button class="btn" id="nReq" style="margin-top:12px">REQUEST ACCESS</button><p id="nMsg" style="margin-top:10px;font-size:13px;color:var(--mut)"></p></div>
+<div id="nRun"><label>Asset</label><div class="chips" id="nAssets"></div><button class="btn" id="nGo">RUN NEWS SCAN · 1 SCAN</button><div id="nRes" style="margin-top:16px"></div></div>
+</section>
+
 <section class="view" id="v-history">
 <div class="ttl">ARCHIVE</div><h2>Scan history</h2>
 <div id="hl"></div>
@@ -148,6 +155,7 @@ nav a.on{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}
 <div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="10"><input placeholder="R350"></div>
 <div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="20"><input placeholder="R500"></div>
 <div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="50"><input placeholder="R1000"></div>
+<label for="np" style="margin-top:6px">News access price</label><input id="np" placeholder="R250" style="margin-bottom:10px">
 <button class="btn" id="svCfg">Save settings</button></div>
 <label for="srch">Find customer</label><input id="srch" placeholder="search by email" style="margin-bottom:12px">
 <div id="adminList"></div><p class="disc" id="adm"></p>
@@ -157,6 +165,7 @@ nav a.on{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}
 <nav id="nav">
 <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>HOME</a>
 <a href="#scan" data-v="scan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v4"/></svg>SCAN</a>
+<a href="#news" data-v="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>NEWS</a>
 <a href="#history" data-v="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>LOG</a>
 <a href="#account" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>YOU</a>
 <a href="#admin" data-v="admin" id="navAdmin" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>ADMIN</a>
@@ -282,7 +291,7 @@ function renderAll(){
  $("emTxt").textContent=sess?sess.user.email:"–";
  $("navAdmin").style.display=isAdmin?"":"none";
  if(me&&me.requested_scans&&!$("reqMsg").textContent)say("Pending request: "+me.requested_scans+" scans. Send your proof of payment on WhatsApp.");
- drawPacks();refreshBtn();if(isAdmin){renderAdmin();fillCfg()}
+ drawPacks();refreshBtn();if(isAdmin){renderAdmin();fillCfg()}drawNews()
 }
 function drawPacks(){
  const P=$("packs"),k=JSON.stringify(cfg.packs);if(P.dataset.k===k)return;P.dataset.k=k;
@@ -300,12 +309,12 @@ $("packs").onclick=async e=>{
 /* admin side */
 function fillCfg(){
  if($("cfgCard").contains(document.activeElement))return;
- $("wa").value=cfg.whatsapp||"";
+ $("wa").value=cfg.whatsapp||"";$("np").value=cfg.news_price||"R250";
  document.querySelectorAll(".pk").forEach((r,i)=>{const p=(cfg.packs||[])[i]||{},x=r.querySelectorAll("input");x[0].value=p.scans||"";x[1].value=p.price||""})
 }
 $("svCfg").onclick=async()=>{
  const packs=[...document.querySelectorAll(".pk")].map(r=>{const x=r.querySelectorAll("input");return{scans:Number(x[0].value)||0,price:x[1].value.trim()}});
- const{error}=await sb.from("config").update({whatsapp:$("wa").value.replace(/[^\d]/g,""),packs}).eq("id",1);
+ const{error}=await sb.from("config").update({whatsapp:$("wa").value.replace(/[^\d]/g,""),packs,news_price:$("np").value.trim()||"R250"}).eq("id",1);
  $("adm").textContent=error?"Couldn’t save settings.":"Settings saved.";if(!error)loadCfg();
 };
 function renderAdmin(){
@@ -314,18 +323,58 @@ function renderAdmin(){
  const fa=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.c:null;
  $("stats").textContent=custs.length+" customers · "+custs.reduce((a,c)=>a+(c.total_loaded||0),0)+" scans loaded";
  const rows=custs.filter(c=>!q||String(c.email||"").toLowerCase().includes(q)).sort((a,b)=>((b.requested_scans>0)-(a.requested_scans>0))||String(a.email).localeCompare(String(b.email)));
- L.innerHTML=rows.length?rows.map(c=>{const id=esc(c.id),rq=Number(c.requested_scans)||0;return'<div class="card cust"><div><b>'+esc(c.email)+'</b>'+(rq?'<span class="tag">REQUEST '+rq+'</span>':'')+'<small>loaded '+(c.total_loaded||0)+' · used '+(c.total_used||0)+' · left '+(c.scans||0)+'</small></div><div class="acts">'+(rq?'<button class="sm hot" data-id="'+id+'" data-n="'+rq+'">Load '+rq+'</button>':'')+[10,20,50].map(n=>'<button class="sm" data-id="'+id+'" data-n="'+n+'">+'+n+'</button>').join("")+'<input data-c="'+id+'" type="number" placeholder="±"><button class="sm" data-id="'+id+'" data-custom="1">Add</button></div></div>'}).join(""):'<div class="empty">No customers yet. They appear here after they sign up.</div>';
+ L.innerHTML=rows.length?rows.map(c=>{const id=esc(c.id),rq=Number(c.requested_scans)||0;return'<div class="card cust"><div><b>'+esc(c.email)+'</b>'+(rq?'<span class="tag">REQUEST '+rq+'</span>':'')+(c.news_requested&&!c.news_access?'<span class="tag">NEWS REQUEST</span>':'')+'<small>loaded '+(c.total_loaded||0)+' · used '+(c.total_used||0)+' · left '+(c.scans||0)+'</small></div><div class="acts">'+(rq?'<button class="sm hot" data-id="'+id+'" data-n="'+rq+'">Load '+rq+'</button>':'')+[10,20,50].map(n=>'<button class="sm" data-id="'+id+'" data-n="'+n+'">+'+n+'</button>').join("")+'<button class="sm'+(c.news_access?' hot':'')+'" data-id="'+id+'" data-news="'+(c.news_access?0:1)+'">News: '+(c.news_access?'ON':'OFF')+'</button><input data-c="'+id+'" type="number" placeholder="±"><button class="sm" data-id="'+id+'" data-custom="1">Add</button></div></div>'}).join(""):'<div class="empty">No customers yet. They appear here after they sign up.</div>';
  L.querySelectorAll("input[data-c]").forEach(i=>{if(keep[i.dataset.c])i.value=keep[i.dataset.c]});
  if(fa){const e=L.querySelector('input[data-c="'+CSS.escape(fa)+'"]');if(e)e.focus()}
 }
 $("srch").oninput=renderAdmin;
 $("adminList").onclick=async e=>{
- const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;let n=Number(b.dataset.n);
+ const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
+ if(b.dataset.news!==undefined){b.disabled=true;const{error}=await sb.rpc("admin_set_news",{target:id,allow:b.dataset.news==="1"});$("adm").textContent=error?"Couldn’t change news access.":"News access updated.";await loadCusts();b.disabled=false;return}
+ let n=Number(b.dataset.n);
  if(b.dataset.custom){const i=$("adminList").querySelector('input[data-c="'+CSS.escape(id)+'"]');n=parseInt(i.value,10);i.value=""}
  if(!n)return;b.disabled=true;
  const{error}=await sb.rpc("admin_add_scans",{target:id,n,note:null});
  $("adm").textContent=error?"Couldn’t update scans.":"Scans updated.";await loadCusts();b.disabled=false;
 };
+/* NEWS scanner */
+const ASSETS=["GOLD","US100","US30","EURUSD","GBPUSD","USDJPY"];let nAsset="GOLD";
+chips("nAssets",ASSETS,()=>nAsset,x=>nAsset=x);
+const hasNews=()=>isAdmin||!!(me&&me.news_access);
+function drawNews(){
+ const ok=hasNews();$("nLock").style.display=ok?"none":"";$("nRun").style.display=ok?"":"none";
+ $("nPrice").textContent=cfg.news_price||"R250";$("balTxt2").innerHTML=$("balTxt").innerHTML;
+ if(!ok&&me&&me.news_requested&&!$("nMsg").textContent)$("nMsg").textContent="Request sent. Send your proof of payment on WhatsApp and wait for the admin to switch it on.";
+}
+$("nReq").onclick=async()=>{
+ const{error}=await sb.rpc("request_news");if(error){$("nMsg").textContent="Couldn’t send the request. Please try again.";return}
+ await loadProfile();
+ const num=String(cfg.whatsapp||"").replace(/\D/g,"");
+ if(!num){$("nMsg").textContent="Request sent. The admin hasn’t added a WhatsApp number yet.";return}
+ const url="https://wa.me/"+num+"?text="+encodeURIComponent("Hi, I’d like access to the MOTIONV2 news scanner ("+(cfg.news_price||"R250")+"). My login email: "+sess.user.email+". Proof of payment attached.");
+ $("nMsg").innerHTML='Request sent. <a href="'+url+'" target="_blank" rel="noopener" style="color:var(--b)">Open WhatsApp</a> and send your proof of payment. The admin switches access on once it is checked.';
+};
+$("nGo").onclick=async()=>{
+ const R=$("nRes");
+ if(!isAdmin&&left()<=0){R.innerHTML='<div class="card"><p>You have no scans left. Open the YOU tab to get a pack.</p></div>';return}
+ $("nGo").disabled=true;
+ R.innerHTML='<div class="card"><ul class="stp"><li>Searching the latest releases</li><li>Reading the market story</li><li>Building scenarios</li></ul></div>';
+ const li=R.querySelectorAll("li");let i=0;const t=setInterval(()=>{if(i<li.length)li[i++].classList.add("on")},2500);
+ let o=null,why="";
+ try{const{data,error}=await sb.functions.invoke("news",{body:{asset:nAsset}});
+  if(error){let m="the scan failed, please try again";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(x){}why=m}else o=data.result}
+ catch(e){why="the scan failed, please try again"}
+ clearInterval(t);await loadProfile();$("nGo").disabled=false;
+ if(o)showNews(o);else R.innerHTML='<div class="card"><p>Couldn’t run it: '+esc(why)+'.</p></div>';
+};
+function showNews(o){
+ const b=["BULLISH","BEARISH","NEUTRAL"].includes(o.bias)?o.bias:"NEUTRAL",cls={BULLISH:"BUY",BEARISH:"SELL",NEUTRAL:"WAIT"}[b],conf=Math.max(0,Math.min(100,Math.round(Number(o.confidence)||50)));
+ const L=v=>Array.isArray(v)?v:[];
+ const up=L(o.upcoming).slice(0,5).map(x=>'<div class="card" style="margin:0 0 8px;padding:14px"><b>'+esc(x.event||"")+'</b><span class="tag">'+esc(x.impact||"")+'</span><small style="display:block;color:var(--mut)">'+esc(x.date||"")+'</small><p style="margin-top:6px">If stronger: '+esc(x.if_hot||"–")+'</p><p>If weaker: '+esc(x.if_cold||"–")+'</p></div>').join("");
+ const rc=L(o.recent).slice(0,3).map(x=>'<li><b>'+esc(x.event||"")+'</b>: '+esc(x.result||"")+(x.effect?' · '+esc(x.effect):'')+'</li>').join("");
+ const rk=L(o.risks).slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join("");
+ $("nRes").innerHTML='<div class="card"><div class="sig"><span class="badge '+cls+'" style="font-size:22px">'+b+'</span><span style="color:var(--mut);font-size:14px">'+esc(nAsset)+'</span></div><label>Confidence · '+conf+'%</label><div class="bar"><i style="width:'+conf+'%"></i></div><p style="color:var(--text)">'+esc(o.summary||"")+'</p></div>'+(up?'<div class="ttl">UPCOMING EVENTS</div>'+up:'')+(rc?'<div class="card"><h3>Recent releases</h3><ul class="notes">'+rc+'</ul></div>':'')+(rk?'<div class="card"><h3>Risks</h3><ul class="notes">'+rk+'</ul></div>':'')+'<div class="fine">Scenario read from public news, not a prediction or financial advice. Data can be late or wrong, so confirm on an official calendar.</div>';
+}
 renderAll();
 </script>
 </body>
