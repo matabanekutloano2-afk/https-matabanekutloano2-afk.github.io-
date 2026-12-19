@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M O T I O N V2 – AI Chart Scanner</title>
+<meta name="claude:search" content="MOTIONV2 is an app-style AI chart scanner for traders. Upload a chart screenshot, choose the pair and timeframe, and get a buy, sell or wait signal with entry, stop loss and targets. Dark violet and pink design with an animated chart background, glowing orb, scan history and profile screens.">
+<style>
+:root{--bg:#07050f;--s1:rgba(24,16,44,.72);--s2:rgba(38,26,70,.8);--line:rgba(167,139,250,.22);--text:#f3eeff;--mut:#a396c8;--a:#8b5cf6;--b:#f472b6;--buy:#34d399;--sell:#fb7185;--wait:#fbbf24;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f0ff;--s1:rgba(255,255,255,.82);--s2:rgba(237,229,255,.9);--line:rgba(109,40,217,.22);--text:#1a1030;--mut:#6b5f8f;--a:#7c3aed;--b:#db2777;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5f0ff;--s1:rgba(255,255,255,.82);--s2:rgba(237,229,255,.9);--line:rgba(109,40,217,.22);--text:#1a1030;--mut:#6b5f8f;--a:#7c3aed;--b:#db2777;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:var(--a);top:-100px;left:-80px}.b2{width:340px;height:340px;background:var(--b);bottom:-90px;right:-70px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.2)}}
+.app{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 18px 130px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 0;background:linear-gradient(var(--bg) 60%,transparent)}
+.logo{font-weight:800;letter-spacing:.4em;font-size:14px}.logo b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{font:12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);display:flex;gap:8px;align-items:center}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--buy);box-shadow:0 0 0 0 var(--buy);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}}
+.view{display:none;animation:in .5s ease}.view.on{display:block}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px;text-align:center}
+h1 span,.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.sub{color:var(--mut);text-align:center;max-width:480px;margin:0 auto 20px}
+.orb{position:relative;width:250px;height:250px;margin:20px auto}
+.r{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.r1{animation:spin 24s linear infinite;border-top-color:var(--a);border-right-color:var(--b)}.r2{inset:28px;animation:spin 16s linear infinite reverse;border-bottom-color:var(--b)}.r3{inset:56px;animation:spin 10s linear infinite;border-left-color:var(--a)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,color-mix(in srgb,var(--a) 50%,transparent));animation:spin 4s linear infinite;-webkit-mask:radial-gradient(circle,transparent 30%,#000 31%);mask:radial-gradient(circle,transparent 30%,#000 31%)}
+.dot{position:absolute;inset:0;animation:spin 9s linear infinite}.dot::after{content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--b);box-shadow:0 0 14px var(--b)}.dot.d2{animation-duration:14s;animation-direction:reverse;inset:28px}.dot.d2::after{background:var(--a);box-shadow:0 0 14px var(--a)}
+.core{position:absolute;inset:78px;border-radius:50%;background:radial-gradient(circle at 30% 25%,var(--a),#2a1259 70%);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:30px;box-shadow:0 0 40px color-mix(in srgb,var(--a) 70%,transparent);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.core i{width:7px;border-radius:2px;background:#fff;opacity:.9;transform-origin:bottom;animation:bar 1.4s ease-in-out infinite alternate}
+.core i:nth-child(1){height:26px}.core i:nth-child(2){height:40px;animation-delay:-.4s}.core i:nth-child(3){height:20px;animation-delay:-.9s}.core i:nth-child(4){height:46px;animation-delay:-.2s}.core i:nth-child(5){height:32px;animation-delay:-.7s}
+@keyframes bar{to{transform:scaleY(.4)}}
+.state{display:flex;gap:12px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--s1);backdrop-filter:blur(12px);border-radius:16px;padding:12px 16px;margin:0 0 14px;font-size:14px}
+.state b{font:700 12px ui-monospace,monospace;letter-spacing:.18em;color:var(--b)}#msg{color:var(--mut);transition:opacity .3s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:16px;font-weight:700;font-size:16px;letter-spacing:.05em;color:#fff;background:linear-gradient(110deg,var(--a),var(--b));background-size:200%;cursor:pointer;text-decoration:none;box-shadow:0 10px 30px -10px var(--a);transition:.3s}
+.btn:hover{background-position:100%;transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ghost{background:var(--s1);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.mq{overflow:hidden;margin:22px -18px;border-block:1px solid var(--line);background:var(--s1);padding:10px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 28s linear infinite;font:12px ui-monospace,monospace;letter-spacing:.2em;color:var(--mut)}.mq b{color:var(--text);margin-left:30px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{background:var(--s1);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:14px}
+.steps3{display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--s1);backdrop-filter:blur(12px);transition:.3s}.step:hover{transform:translateX(6px);border-color:var(--a)}
+.step i{font:700 13px ui-monospace,monospace;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--a);color:var(--b);font-style:normal}
+.step h3{margin:0;font-size:15px;letter-spacing:.1em}.step p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.ttl{font:12px ui-monospace,monospace;letter-spacing:.2em;color:var(--b);margin:6px 0 4px}h2{margin:0 0 16px;font-size:26px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chip{border:1px solid var(--line);background:var(--s1);color:var(--mut);padding:7px 13px;border-radius:99px;font:12px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer;transition:.2s}.chip.sel{background:linear-gradient(110deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.drop{border:2px dashed var(--line);border-radius:22px;min-height:200px;display:grid;place-items:center;text-align:center;color:var(--mut);cursor:pointer;background:var(--s1);backdrop-filter:blur(12px);padding:16px;margin-bottom:14px;position:relative;overflow:hidden;transition:.3s}
+.drop.over,.drop:hover{border-color:var(--b)}.drop img{max-width:100%;max-height:300px;border-radius:12px}
+.drop.busy::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--b),transparent);box-shadow:0 0 20px var(--b);animation:scanl 1.6s ease-in-out infinite}
+@keyframes scanl{0%{top:0}50%{top:100%}100%{top:0}}
+.drop svg{width:44px;height:44px;stroke:var(--a);margin-bottom:6px;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}label{display:block;font:11px ui-monospace,monospace;letter-spacing:.15em;color:var(--mut);margin-bottom:5px;text-transform:uppercase}
+input,select{width:100%;background:var(--s2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.badge{font-size:32px;font-weight:800;letter-spacing:.05em;padding:4px 18px;border-radius:14px}
+.BUY{color:var(--buy);background:color-mix(in srgb,var(--buy) 15%,transparent)}.SELL{color:var(--sell);background:color-mix(in srgb,var(--sell) 15%,transparent)}.WAIT{color:var(--wait);background:color-mix(in srgb,var(--wait) 15%,transparent)}
+.sig{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.bar{height:8px;background:var(--s2);border-radius:9px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));animation:grow 1s ease}@keyframes grow{from{width:0!important}}
+.lv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.lv div{background:var(--s2);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mut)}.lv b{display:block;color:var(--text);font-size:17px;font-variant-numeric:tabular-nums}
+.notes{margin:14px 0 0;padding-left:18px;color:var(--mut);font-size:14px}.fine{font-size:12px;color:var(--wait);margin-top:12px}
+.stp{list-style:none;margin:0;padding:0}.stp li{padding:8px 0;color:var(--mut);font-size:14px;border-bottom:1px solid var(--line);transition:.4s}.stp li.on{color:var(--b);transform:translateX(6px)}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:10px}.hist .badge{font-size:15px;padding:3px 12px}.hist small{color:var(--mut);display:block}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;display:flex;gap:4px;padding:8px;background:var(--s1);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 40px -10px #000}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:18px;color:var(--mut);text-decoration:none;font:11px ui-monospace,monospace;letter-spacing:.14em;transition:.3s}
+nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}
+.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
+.cust{display:flex;flex-direction:column;gap:10px}.cust small{display:block;color:var(--mut);margin-top:2px}.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acts input{width:84px;padding:7px}
+.sm{border:1px solid var(--line);background:var(--s2);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600}.sm:hover{border-color:var(--a)}.sm.hot{background:linear-gradient(110deg,var(--a),var(--b));border:0;color:#fff}
+.tag{font:700 11px ui-monospace,monospace;letter-spacing:.1em;color:#fff;background:var(--b);border-radius:6px;padding:2px 7px;margin-left:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="blob b1"></div><div class="blob b2"></div>
+<div class="app">
+<header><div class="logo">MOTION<b>V2</b></div><div class="live" id="clk">ONLINE</div></header>
+
+<section class="view" id="v-login">
+<div class="ttl" style="text-align:center;margin-top:30px">SECURE TERMINAL</div><h1 style="font-size:34px">Welcome to <span>MOTIONV2</span></h1>
+<div class="card"><div class="chips" style="justify-content:center"><button class="chip sel" id="tIn">SIGN IN</button><button class="chip" id="tUp">SIGN UP</button></div>
+<label for="lem">Email</label><input id="lem" type="email" autocomplete="email" placeholder="you@email.com" style="margin-bottom:12px">
+<label for="lpw">Password</label><input id="lpw" type="password" autocomplete="current-password" placeholder="At least 8 characters" style="margin-bottom:14px">
+<button class="btn" id="lgo">ENTER TERMINAL</button><p id="lmsg" style="margin:10px 0 0;font-size:13px;color:var(--mut)"></p></div>
+<p class="disc">MOTIONV2 is an analytical tool. Nothing here is financial advice or a guarantee of results.</p>
+</section>
+
+<section class="view" id="v-home">
+<div class="orb"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="sweep"></i><i class="dot"></i><i class="dot d2"></i><div class="core"><i></i><i></i><i></i><i></i><i></i></div></div>
+<h1>Catch the move<br><span>before it moves.</span></h1>
+<p class="sub">Drop in a chart screenshot. MOTIONV2 reads the structure and hands you a signal, levels and a confidence score.</p>
+<div class="state"><b>ENGINE</b><span id="msg">mapping higher-timeframe structure</span></div>
+<a class="btn" href="#scan">SCAN A CHART →</a>
+<div class="mq"><div id="mq"></div></div>
+<div class="ttl">HOW MOTION READS IT</div>
+<div class="steps3">
+<div class="step"><i>01</i><div><h3>TREND</h3><p>Direction and structure across the visible candles.</p></div></div>
+<div class="step"><i>02</i><div><h3>MOMENTUM</h3><p>Is price pushing, stalling or turning?</p></div></div>
+<div class="step"><i>03</i><div><h3>LEVELS</h3><p>Entry, stop loss and two targets sized to your risk style.</p></div></div>
+</div>
+<p class="disc">Analysis tool only. Not financial advice. Trading carries a high risk of loss.</p>
+</section>
+
+<section class="view" id="v-scan">
+<div class="ttl">AI CHART SCANNER</div><h2>Scan a chart</h2>
+<div class="state"><b>SCANS</b><span id="balTxt">–</span></div>
+<label>Pair</label><div class="chips" id="pairs"></div>
+<label>Timeframe</label><div class="chips" id="tfs"></div>
+<div class="drop" id="drop" tabindex="0"><div id="dropIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div><b style="color:var(--text);letter-spacing:.15em">ADD SCREENSHOT</b><br>PNG · JPG · drag in or tap</div></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row"><div><label for="price">Current price</label><input id="price" inputmode="decimal" placeholder="optional"></div><div><label for="risk">Risk style</label><select id="risk"><option>Tight</option><option selected>Balanced</option><option>Wide</option></select></div></div>
+<button class="btn" id="scan" disabled>SCAN CHART</button>
+<div id="res" style="margin-top:16px"></div>
+</section>
+
+<section class="view" id="v-history">
+<div class="ttl">ARCHIVE</div><h2>Scan history</h2>
+<div id="hl"></div>
+<button class="btn ghost" id="clr">Clear history</button>
+</section>
+
+<section class="view" id="v-account">
+<div class="ttl">TERMINAL</div><h2>Profile</h2>
+<div class="card"><h3>Trader handle</h3><p style="margin-bottom:10px">Saved on this device only.</p><div class="row" style="grid-template-columns:1fr auto;margin:0"><input id="handle" placeholder="your-handle" maxlength="24"><button class="btn" id="sv" style="width:auto;padding:12px 20px">Save</button></div></div>
+<div class="card"><h3>Scans on this device</h3><p id="cnt">0</p></div>
+<div class="card"><h3>Your scans</h3><p id="bal2" style="margin-bottom:12px">–</p>
+<label>Login email</label><p id="emTxt" style="margin:0 0 12px;color:var(--text)">–</p>
+<label>Get a scan pack</label><div id="packs" style="display:grid;gap:8px"></div><p id="reqMsg" style="margin-top:10px;font-size:13px;color:var(--mut)"></p></div>
+<button class="btn ghost" id="out" style="margin-bottom:14px">Sign out</button>
+<div class="card"><h3>Risk disclaimer</h3><p>MOTIONV2 is an analytical tool. Signals are not financial advice or a guarantee of results. Never risk money you can’t afford to lose.</p></div>
+</section>
+
+<section class="view" id="v-admin">
+<div class="ttl">CONTROL ROOM</div><h2>Admin</h2>
+<div class="state"><b>STATS</b><span id="stats">–</span></div>
+<div class="card" id="cfgCard"><h3>Shop settings</h3><p style="margin-bottom:10px">Your WhatsApp number (with country code) and your packs.</p>
+<label for="wa">WhatsApp number</label><input id="wa" inputmode="tel" placeholder="27xxxxxxxxx" style="margin-bottom:10px">
+<label>Packs (scans · price text)</label>
+<div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="10"><input placeholder="R350"></div>
+<div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="20"><input placeholder="R500"></div>
+<div class="row pk" style="margin-bottom:8px"><input type="number" placeholder="50"><input placeholder="R1000"></div>
+<button class="btn" id="svCfg">Save settings</button></div>
+<label for="srch">Find customer</label><input id="srch" placeholder="search by email" style="margin-bottom:12px">
+<div id="adminList"></div><p class="disc" id="adm"></p>
+</section>
+</div>
+
+<nav id="nav">
+<a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>HOME</a>
+<a href="#scan" data-v="scan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v4"/></svg>SCAN</a>
+<a href="#history" data-v="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>LOG</a>
+<a href="#account" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>YOU</a>
+<a href="#admin" data-v="admin" id="navAdmin" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>ADMIN</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const PAIRS=["US100","US30","GOLD","BTCUSD","EURUSD","GBPUSD","USDJPY","ETHUSD"],TFS=["M5","M15","H1","H4","D1"];
+let pair="GOLD",tf="H4",curFile=null;
+/* storage */
+const ld=()=>{try{return JSON.parse(localStorage.getItem("mv2h")||"[]")}catch(e){return[]}};
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* router */
+function route(){
+ let v=(location.hash||"#home").slice(1);if(!$("v-"+v)||(v==="admin"&&!isAdmin))v="home";if(!sess)v="login";
+ document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ if(v==="history")drawHist();if(v==="admin")loadCusts();if(sess&&(v==="scan"||v==="account"))loadProfile();if(v==="account")drawAcc();scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+/* chips */
+function chips(id,list,get,set){const el=$(id);el.innerHTML="";list.forEach(x=>{const b=document.createElement("button");b.className="chip"+(get()===x?" sel":"");b.textContent=x;b.onclick=()=>{set(x);chips(id,list,get,set)};el.appendChild(b)})}
+chips("pairs",PAIRS,()=>pair,x=>pair=x);chips("tfs",TFS,()=>tf,x=>tf=x);
+/* clock, ticker, engine text */
+setInterval(()=>{$("clk").textContent="ONLINE · "+new Date().toISOString().slice(11,19)+" UTC"},1000);
+$("mq").innerHTML=(PAIRS.map(p=>"<b>"+p+"</b> · "+TFS.join(" ")).join("")+" ").repeat(2);
+const msgs=["mapping higher-timeframe structure","tracking momentum shifts","marking support and resistance","grading setup quality","standing by for your screenshot"];let mi=0;
+setInterval(()=>{const m=$("msg");m.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;m.textContent=msgs[mi];m.style.opacity=1},300)},2800);
+/* upload */
+const drop=$("drop"),file=$("file");
+drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==="Enter")file.click()};
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>load(e.dataTransfer.files[0]));file.onchange=()=>load(file.files[0]);
+function load(f){if(!f||!f.type.startsWith("image/"))return;curFile=f;const r=new FileReader();r.onload=()=>{$("dropIn").innerHTML='<img alt="Uploaded chart" src="'+r.result+'">';refreshBtn()};r.readAsDataURL(f)}
+async function prep(f){const bm=await createImageBitmap(f),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.85))}
+/* scan */
+$("scan").onclick=async()=>{
+ if(!isAdmin&&left()<=0){$("res").innerHTML='<div class="card"><p>You have no scans left. Open the YOU tab to get a pack.</p></div>';return}
+ const res=$("res");$("scan").disabled=true;drop.classList.add("busy");
+ res.innerHTML='<div class="card"><ul class="stp"><li>Reading chart image</li><li>Detecting trend &amp; structure</li><li>Mapping support &amp; resistance</li><li>Building signal</li></ul></div>';
+ const li=res.querySelectorAll("li");let i=0;const t=setInterval(()=>{if(i<li.length)li[i++].classList.add("on")},1500);
+ const pr=$("price").value.trim(),rk=$("risk").value;let o=null,why="";
+ try{
+  const blob=await prep(curFile),b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.readAsDataURL(blob)});
+  const {data,error}=await sb.functions.invoke("scan",{body:{image:b64,pair,tf,price:pr,risk:rk}});
+  if(error){let m="the scan failed, please try again";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(x){}why=m}else o=data.result;
+ }catch(e){why="the scan failed, please try again"}
+ await loadProfile();
+ clearInterval(t);drop.classList.remove("busy");
+ if(o)show(o);else res.innerHTML='<div class="card"><p>Couldn’t scan: '+esc(why)+'.</p></div>';refreshBtn();
+};
+function show(o){
+ const res=$("res");
+ if(!o||o.readable===false){res.innerHTML='<div class="card"><p>Couldn’t read this chart clearly. Try a cleaner screenshot with the price axis and candles visible.</p></div>';return}
+ const dir=["BUY","SELL","WAIT"].includes(o.direction)?o.direction:"WAIT",conf=Math.max(0,Math.min(100,Math.round(Number(o.confidence)||50)));
+ const n=v=>{const x=Number(v);return(v===null||v===undefined||!isFinite(x))?null:x},dec=x=>x==null?2:Math.abs(x)<10?5:Math.abs(x)<1000?2:1,f=v=>{const x=n(v);return x==null?"–":esc(x.toFixed(dec(x)))};
+ const e=n(o.entry),sl=n(o.stop_loss),t2=n(o.take_profit_2),rr=(e!=null&&sl!=null&&t2!=null&&e!==sl)?"1 : "+(Math.abs(t2-e)/Math.abs(e-sl)).toFixed(1):"–";
+ let lv="";if(dir!=="WAIT")lv='<div>Entry<b>'+f(o.entry)+'</b></div><div>Stop loss<b>'+f(o.stop_loss)+'</b></div><div>Take profit 1<b>'+f(o.take_profit_1)+'</b></div><div>Take profit 2<b>'+f(o.take_profit_2)+'</b></div><div>Risk : Reward<b>'+esc(rr)+'</b></div>';
+ lv+='<div>Support<b>'+f(o.support)+'</b></div><div>Resistance<b>'+f(o.resistance)+'</b></div>';
+ const rs=(Array.isArray(o.reasons)?o.reasons:[]).slice(0,4).map(x=>"<li>"+esc(x)+"</li>").join("");
+ res.innerHTML='<div class="card"><div class="sig"><span class="badge '+dir+'">'+dir+'</span><span style="color:var(--mut);font-size:14px">'+esc(pair)+' · '+esc(tf)+'</span></div><label>Confidence · '+conf+'%</label><div class="bar"><i style="width:'+conf+'%"></i></div>'+(o.trend?'<p style="margin-bottom:12px">Trend: '+esc(o.trend)+'</p>':'')+'<div class="lv">'+lv+'</div><ul class="notes">'+rs+'</ul><div class="fine">AI read of your screenshot. Not financial advice; confirm on your own chart and manage risk.</div></div>';
+ const h=ld();h.unshift({t:Date.now(),pair,tf,dir,conf,entry:e});sv("mv2h",JSON.stringify(h.slice(0,40)));
+}
+/* history & account */
+function drawHist(){const h=ld();$("hl").innerHTML=h.length?h.map(x=>'<div class="card hist"><div><b>'+esc(x.pair)+' · '+esc(x.tf)+'</b><small>'+new Date(x.t).toLocaleString()+' · '+esc(x.conf)+'%</small></div><span class="badge '+(["BUY","SELL","WAIT"].includes(x.dir)?x.dir:"WAIT")+'">'+esc(x.dir)+'</span></div>').join(""):'<div class="empty">No scans yet. Your signals will appear here.</div>'}
+$("clr").onclick=()=>{sv("mv2h","[]");drawHist()};
+function drawAcc(){$("cnt").textContent=ld().length+" saved scans";try{$("handle").value=localStorage.getItem("mv2n")||""}catch(e){}}
+$("sv").onclick=()=>{sv("mv2n",$("handle").value.trim());$("sv").textContent="Saved ✓";setTimeout(()=>$("sv").textContent="Save",1400)};
+/* animated chart background */
+(function(){
+ const cv=$("bg"),cx=cv.getContext("2d");let W,H;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener("resize",rs);
+ const col=()=>getComputedStyle(document.documentElement).getPropertyValue("--a").trim(),col2=()=>getComputedStyle(document.documentElement).getPropertyValue("--b").trim();
+ const ST=14,mk=(base)=>{const a=[];let y=base;for(let i=0;i<Math.ceil(innerWidth/ST)+4;i++){y+=(Math.random()-.5)*26;y=Math.max(60,Math.min(innerHeight-60,y));a.push(y)}return a};
+ const L=[{a:mk(H*.3),s:.35,o:0},{a:mk(H*.55),s:.6,o:0},{a:mk(H*.8),s:.25,o:0}];
+ const P=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.5,v:Math.random()*.4+.1}));
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function frame(){
+  cx.clearRect(0,0,W,H);const c1=col(),c2=col2();
+  L.forEach((l,k)=>{
+   if(!still){l.o+=l.s;if(l.o>=ST){l.o-=ST;l.a.shift();let y=l.a[l.a.length-1]+(Math.random()-.5)*26;l.a.push(Math.max(60,Math.min(H-60,y)))}}
+   while(l.a.length*ST<W+ST*3){l.a.push(l.a[l.a.length-1]+(Math.random()-.5)*20)}
+   cx.beginPath();l.a.forEach((y,i)=>{const x=i*ST-l.o;i?cx.lineTo(x,y):cx.moveTo(x,y)});
+   cx.strokeStyle=k===1?c2:c1;cx.globalAlpha=.28;cx.lineWidth=1.6;cx.stroke();
+   cx.globalAlpha=.1;l.a.forEach((y,i)=>{if(i%3)return;const x=i*ST-l.o,h=18+(i*7%26);cx.fillStyle=(i%2)?c1:c2;cx.fillRect(x-2,y-h/2,4,h)})
+  });
+  cx.globalAlpha=.5;cx.fillStyle=c2;P.forEach(p=>{if(!still){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});
+  cx.globalAlpha=1;if(!still)requestAnimationFrame(frame)}
+ frame();
+})();
+/* Supabase: accounts, packs & admin */
+const SUPABASE_URL="https://nccyeutqirymjuhzwnog.supabase.co",SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jY3lldXRxaXJ5bWp1aHp3bm9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Mjk3MjAsImV4cCI6MjExMzIwNTcyMH0.rJAipOR76_2kiJwL-kOpqGaXIKV7Sxk_NCqzXj1QUpU";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let sess=null,me=null,isAdmin=false,mode="in",custs=[],cfg={whatsapp:"",packs:[{scans:10,price:""},{scans:20,price:""},{scans:50,price:""}]};
+const left=()=>isAdmin?Infinity:Math.max(0,me?me.scans:0);
+const say=m=>{$("reqMsg").textContent=m};
+function refreshBtn(){$("scan").disabled=!curFile||(!isAdmin&&left()<=0)}
+async function loadProfile(){if(!sess)return;const{data}=await sb.from("profiles").select("*").eq("id",sess.user.id).single();if(data){me=data;isAdmin=!!data.is_admin}renderAll()}
+async function loadCfg(){const{data}=await sb.from("config").select("*").eq("id",1).single();if(data){cfg=data;renderAll()}}
+async function loadCusts(){if(!isAdmin)return;const{data}=await sb.from("profiles").select("*").order("created_at",{ascending:false});custs=data||[];renderAdmin()}
+async function start(){if(sess){await loadProfile();await loadCfg();await loadCusts()}else{me=null;isAdmin=false}renderAll();route()}
+sb.auth.onAuthStateChange((_e,s)=>{sess=s;setTimeout(start,0)});
+/* login */
+function setMode(m){mode=m;$("tIn").classList.toggle("sel",m==="in");$("tUp").classList.toggle("sel",m==="up");$("lgo").textContent=m==="in"?"ENTER TERMINAL":"CREATE ACCOUNT"}
+$("tIn").onclick=()=>setMode("in");$("tUp").onclick=()=>setMode("up");
+$("lgo").onclick=async()=>{
+ const email=$("lem").value.trim(),pw=$("lpw").value,msg=$("lmsg");
+ if(!/^\S+@\S+\.\S+$/.test(email)||pw.length<8){msg.textContent="Enter a valid email and a password of at least 8 characters.";return}
+ msg.textContent="Working…";
+ const r=mode==="in"?await sb.auth.signInWithPassword({email,password:pw}):await sb.auth.signUp({email,password:pw});
+ if(r.error){msg.textContent=r.error.message;return}
+ msg.textContent=(mode==="up"&&!r.data.session)?"Account created. Check your email to confirm it, then sign in.":"";
+};
+$("out").onclick=()=>sb.auth.signOut();
+/* customer side */
+function renderAll(){
+ const l=left();
+ $("nav").style.display=sess?"":"none";
+ $("balTxt").innerHTML=isAdmin?"Admin · unlimited":l>0?"<b>"+l+"</b> left":'0 left · <a href="#account" style="color:var(--b)">get a pack</a>';
+ $("bal2").textContent=isAdmin?"Admin (unlimited scans)":l+" scans left";
+ $("emTxt").textContent=sess?sess.user.email:"–";
+ $("navAdmin").style.display=isAdmin?"":"none";
+ if(me&&me.requested_scans&&!$("reqMsg").textContent)say("Pending request: "+me.requested_scans+" scans. Send your proof of payment on WhatsApp.");
+ drawPacks();refreshBtn();if(isAdmin){renderAdmin();fillCfg()}
+}
+function drawPacks(){
+ const P=$("packs"),k=JSON.stringify(cfg.packs);if(P.dataset.k===k)return;P.dataset.k=k;
+ P.innerHTML=(cfg.packs||[]).filter(x=>Number(x.scans)>0).map(x=>'<button class="btn ghost" data-pk="'+esc(Number(x.scans))+'">'+esc(Number(x.scans))+' scans'+(x.price?' · '+esc(x.price):'')+'</button>').join("");
+}
+$("packs").onclick=async e=>{
+ const b=e.target.closest("button[data-pk]");if(!b)return;const n=Number(b.dataset.pk);
+ const{error}=await sb.rpc("request_pack",{n});if(error){say("Couldn’t send the request. Please try again.");return}
+ await loadProfile();
+ const num=String(cfg.whatsapp||"").replace(/\D/g,"");
+ if(!num){say("Request sent. The admin hasn’t added a WhatsApp number yet.");return}
+ const url="https://wa.me/"+num+"?text="+encodeURIComponent("Hi, I’d like the "+n+"-scan pack on MOTIONV2. My login email: "+sess.user.email+". Proof of payment attached.");
+ $("reqMsg").innerHTML='Request sent for '+n+' scans. <a href="'+url+'" target="_blank" rel="noopener" style="color:var(--b)">Open WhatsApp</a> and send your proof of payment. Scans are loaded on your email once it is checked.';
+};
+/* admin side */
+function fillCfg(){
+ if($("cfgCard").contains(document.activeElement))return;
+ $("wa").value=cfg.whatsapp||"";
+ document.querySelectorAll(".pk").forEach((r,i)=>{const p=(cfg.packs||[])[i]||{},x=r.querySelectorAll("input");x[0].value=p.scans||"";x[1].value=p.price||""})
+}
+$("svCfg").onclick=async()=>{
+ const packs=[...document.querySelectorAll(".pk")].map(r=>{const x=r.querySelectorAll("input");return{scans:Number(x[0].value)||0,price:x[1].value.trim()}});
+ const{error}=await sb.from("config").update({whatsapp:$("wa").value.replace(/[^\d]/g,""),packs}).eq("id",1);
+ $("adm").textContent=error?"Couldn’t save settings.":"Settings saved.";if(!error)loadCfg();
+};
+function renderAdmin(){
+ const L=$("adminList"),q=($("srch").value||"").toLowerCase(),keep={};
+ L.querySelectorAll("input[data-c]").forEach(i=>keep[i.dataset.c]=i.value);
+ const fa=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.c:null;
+ $("stats").textContent=custs.length+" customers · "+custs.reduce((a,c)=>a+(c.total_loaded||0),0)+" scans loaded";
+ const rows=custs.filter(c=>!q||String(c.email||"").toLowerCase().includes(q)).sort((a,b)=>((b.requested_scans>0)-(a.requested_scans>0))||String(a.email).localeCompare(String(b.email)));
+ L.innerHTML=rows.length?rows.map(c=>{const id=esc(c.id),rq=Number(c.requested_scans)||0;return'<div class="card cust"><div><b>'+esc(c.email)+'</b>'+(rq?'<span class="tag">REQUEST '+rq+'</span>':'')+'<small>loaded '+(c.total_loaded||0)+' · used '+(c.total_used||0)+' · left '+(c.scans||0)+'</small></div><div class="acts">'+(rq?'<button class="sm hot" data-id="'+id+'" data-n="'+rq+'">Load '+rq+'</button>':'')+[10,20,50].map(n=>'<button class="sm" data-id="'+id+'" data-n="'+n+'">+'+n+'</button>').join("")+'<input data-c="'+id+'" type="number" placeholder="±"><button class="sm" data-id="'+id+'" data-custom="1">Add</button></div></div>'}).join(""):'<div class="empty">No customers yet. They appear here after they sign up.</div>';
+ L.querySelectorAll("input[data-c]").forEach(i=>{if(keep[i.dataset.c])i.value=keep[i.dataset.c]});
+ if(fa){const e=L.querySelector('input[data-c="'+CSS.escape(fa)+'"]');if(e)e.focus()}
+}
+$("srch").oninput=renderAdmin;
+$("adminList").onclick=async e=>{
+ const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;let n=Number(b.dataset.n);
+ if(b.dataset.custom){const i=$("adminList").querySelector('input[data-c="'+CSS.escape(id)+'"]');n=parseInt(i.value,10);i.value=""}
+ if(!n)return;b.disabled=true;
+ const{error}=await sb.rpc("admin_add_scans",{target:id,n,note:null});
+ $("adm").textContent=error?"Couldn’t update scans.":"Scans updated.";await loadCusts();b.disabled=false;
+};
+renderAll();
+</script>
+</body>
+</html>
