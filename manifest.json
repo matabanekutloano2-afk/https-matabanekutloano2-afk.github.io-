@@ -1,0 +1,11 @@
+{
+  "name": "M O T I O N V2",
+  "short_name": "MOTION V2",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07050f",
+  "theme_color": "#07050f",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
